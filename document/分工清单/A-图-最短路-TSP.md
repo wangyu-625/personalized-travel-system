@@ -1,14 +1,14 @@
 # 成员 A · 图 · 堆 · 最短路 · TSP（算法最重）
 
-> 版本 v3.0（2026-12-31）。四份清单中的第 1 份。
-> 同目录：`00-AI部分与数据（你）.md`（总纲）、`B-哈希-检索-TopK.md`、`C-压缩-A星-场所查询.md`
+> 版本 v4.0（2026-12-31）。三人分工清单 · 成员 A 的任务书。全文只用 A / B / C 三个角色名，不出现"你/我"。
+> 同目录：`00-三人节点总表.md`（三人共读，先看它）、`B-哈希-检索-TopK.md`、`C-AI工作与数据.md`、`C-自研算法.md`
 > **时间盘**：D1 = 1 月 1 日，D18 = 1 月 18 日。分支：`feature/algo-graph`。工时约 **62 h**（含 A11 的 3 h 对照基线）。
-> **角色分布（v3.1）**：角色 C 已由组长本人兼任（他在做全部数据/工程/界面/AI 工作的同时，手写 Huffman、A\*、评分、场所查询）。也就是说——**组长既是你的接口消费者，也是 `types.h` 的第二个阅读者**，你的接口改动他会第一个撞上。
-> **你只写纯 C 算法 + 自己的测试 + 自己模块的算法说明**。数据、CMake、SQLite、界面、文档初稿、打包全部由"你（组长）"用 AI 产出并交给你——你**不用**写一行 Qt、不用碰 SQL。
+> **A 只写纯 C 算法 + 自己的测试 + 自己模块的算法说明**。数据、CMake、SQLite、界面、文档初稿、打包全部由 C 用 AI 产出并交给 A——A **不写一行 Qt、不碰 SQL**。
+> **C 是谁**：C 是组长，同时兼两条线——AI 线（数据/工程/界面/工具/文档，81 h）与算法线（Huffman / A\* / 评分 / 场所查询，30 h）。所以 **C 既是 A 的接口消费者，也是 `types.h` 的第二个阅读者**：A 的接口一改，C 第一个撞上。
 
 ---
 
-## 0. 规则（四份一致）
+## 0. 规则（五份一致，三人共用）
 
 | 规则 | 内容 |
 |---|---|
@@ -17,15 +17,15 @@
 | push | **每天收工前 push 一次自己的分支** |
 | PR | 每周门禁：D1 契约冻结、D5 → v0.1、D12 → v0.2、D18 → v1.0；由另两人之一 review |
 | 提交前 | `cmake --build` 通过；自己的对拍测试通过 |
-| 红线 | 禁用 `std::priority_queue`、`std::vector` 做图、`std::sort`、Boost、任何图算法库；**这些模块必须你自己敲，AI 只能帮你查错/解释报错，不能整段生成后粘贴**；每段代码要能在答辩时讲清 |
+| 红线 | 禁用 `std::priority_queue`、`std::vector` 做图、`std::sort`、Boost、任何图算法库；**这些模块必须 A 自己敲，AI 只能帮 A 查错/解释报错，不能整段生成后粘贴**；每段代码要能在答辩时讲清 |
 
 ---
 
-## 1. 你的职责与文件
+## 1. A 的职责与文件
 
-**你负责图的"地基 + 全部路径类算法"**：前向星图、手写堆、Dijkstra（距离/时间）、分层状态图多交通、路径重构、TSP（最近邻/2-opt/分支限界）、距离矩阵与路线展开。
+**A 负责图的"地基 + 全部路径类算法"**：前向星图、手写堆、Dijkstra（距离/时间）、分层状态图多交通、路径重构、TSP（最近邻/2-opt/分支限界）、距离矩阵与路线展开。
 
-**独占文件（别人不改，你也别改别人的）**：
+**独占文件（别人不改，A 也别改别人的）**：
 
 ```
 include/types.h        include/graph.h      include/heap.h     include/sp.h     include/tsp.h
@@ -34,14 +34,14 @@ tests/test_heap.c      tests/test_sp.c      tests/test_tsp.c
 document/模块设计-A.md
 ```
 
-**你会用到别人给的东西**：
-- 组长（AI 代做）的 `src/core/graph_io.c`：`graph_load_from_db(db, site_id, &g)` 把真实数据填进**你的 `Graph`**，D5 给你；
-- 组长（AI 代做）的 `CMakeLists.txt`：把你 `.c` 加进 `algo_core`，D1 就有；
-- B 不需要你的东西（他用自己的哈希/倒排）；**C 会用你的 `heap.h` 与 `dijkstra_dist`**（写 A* 与场所查询），所以 `heap.h` 和 `sp.h` 的签名**D1–D2 定完不许再改**。
+**A 会用到别人给的东西**：
+- C （AI 代做）的 `src/core/graph_io.c`：`graph_load_from_db(db, site_id, &g)` 把真实数据填进**A 的 `Graph`**，D5 给 A；
+- C （AI 代做）的 `CMakeLists.txt`：把 A `.c` 加进 `algo_core`，D1 就有；
+- B 不需要 A 的东西（他用自己的哈希/倒排）；**C 会用 A 的 `heap.h` 与 `dijkstra_dist`**（写 A* 与场所查询），所以 `heap.h` 和 `sp.h` 的签名**D1–D2 定完不许再改**。
 
-**不在你这里的两块**（避免重复实现）：
-- **A\*** → C 的 `src/core/astar.c`（用你的堆，和你的 Dijkstra 对拍）；
-- **场所查询** → C 的 `src/core/nearby.c`（用你的 `dijkstra_dist` 输出）。
+**不在 A 这里的两块**（避免重复实现）：
+- **A\*** → C 的 `src/core/astar.c`（用 A 的堆，和 A 的 Dijkstra 对拍）；
+- **场所查询** → C 的 `src/core/nearby.c`（用 A 的 `dijkstra_dist` 输出）。
 
 ---
 
@@ -73,7 +73,7 @@ typedef struct {
     int *vtype;             /* [n] 0 路口 1 建筑 2 设施 3 出入口 */
 } Graph;
 
-/* 一次规划结果，交给组长转成 QVector<PathPoint> */
+/* 一次规划结果，交给 C 转成 QVector<PathPoint> */
 typedef struct {
     int *vids; int *eids; int len;
     double total_dist;      /* 米 */
@@ -122,7 +122,7 @@ int    tsp_expand_route(const Graph *g, const int *order, int n, int hour,
                         int use_time, Path *out);        /* 展开成一条合并 Path */
 ```
 
-**统一约定**（写进你每个函数的头注释里）：
+**统一约定**（写进 A 每个函数的头注释里）：
 1. 长度 **米**、时间 **秒**、坐标 **米**；`order` 含起点（`order[0]==start`），尺寸 `n`，回路按 `order[0]→…→order[n-1]→order[0]`；
 2. 返回 `int`：`>=0` 成功，`<0` 失败（源不可达/参数非法）；
 3. 输出数组由**调用方分配**（`dist`/`prev_*` 长度 = `g->n`）；只有 `Path.vids/eids` 由 `path_reconstruct` 分配，调用方 `path_free`。
@@ -146,7 +146,7 @@ int    tsp_expand_route(const Graph *g, const int *order, int n, int hour,
 | A11 | 暴力基线（Floyd + 全排列 TSP） | `experiments/baseline/{floyd,tsp_perm}.c` | 3h | D10 | A4、A6 |
 
 > 缓冲日 D3、D6、D8、D13。**A1 若 D1 没推，全组三人停摆**（C 的 A\*、场所查询，B 的 Top-K 都要用 `types.h`/`heap.h`）。
-> **A11 说明**：`src/core` 里你写的是 Dijkstra 与近似 TSP；Floyd 和全排列放在 `experiments/baseline/`，只作对照、不进业务——但你报告里“Dijkstra vs Floyd”“层次化近似 vs n!”两组数据要本人跑，故归你。
+> **A11 说明**：`src/core` 里 A 写的是 Dijkstra 与近似 TSP；Floyd 和全排列放在 `experiments/baseline/`，只作对照、不进业务——但 A 报告里“Dijkstra vs Floyd”“层次化近似 vs n!”两组数据要本人跑，故归 A。
 
 ---
 
@@ -183,7 +183,7 @@ int    tsp_expand_route(const Graph *g, const int *order, int n, int hour,
 
 **验收**：`Σ wlen[eids] == total_dist`（误差 < 1e-6）；`len == 顶点数`。
 **commit**：`feat(sp): 路径重构 Path{vids,eids}`
-**D5 动作**：push + 通知组长「单点路径可接导航页」——组长 D11 要演示。
+**D5 动作**：push + 通知 C「单点路径可接导航页」——C D11 要演示。
 
 ### A5 · 分层状态图多交通（D7，8h）
 - **不显式建 2 倍图**：状态 `s = v*MODE_COUNT + mode`，状态数 `n*MODE_COUNT`；
@@ -191,7 +191,7 @@ int    tsp_expand_route(const Graph *g, const int *order, int n, int hour,
 - **换乘边**：同顶点 `(u, mode1) → (u, mode2)`，步行↔自行车代价 0，步行↔电瓶车代价 60 s（候车）；只在允许该模式的图上生成；
 - 起点 `src*MODE_COUNT + MODE_WALK`；终点取 `dst*MODE_COUNT + mode` 中最小；
 - 电瓶车固定线路：只允许 `road_type == EBUS_LINE` 的边走该模式（与 `road_type` 约定见 `SCHEMA.md`）；
-- **C 的 `nearby.c` 不依赖你**，但组长导航页要区分换乘点 → 你提供 `prev_state` 就够（`s/MODE_COUNT` 变化即换乘）。
+- **C 的 `nearby.c` 不依赖 A**，但 C 的导航页要区分换乘点 → A 提供 `prev_state` 就够（`s/MODE_COUNT` 变化即换乘）。
 
 **验收**：① 纯步行层结果 == `dijkstra_time`；② 混合时间 < 纯步行；③ 自行车道不连通时该模式不可达而不是给错路；④ 路径里出现至少一次 mode 变化。
 **commit**：`feat(sp): 分层状态图多交通方式最短时间`
@@ -226,7 +226,7 @@ int    tsp_expand_route(const Graph *g, const int *order, int n, int hour,
 **commit**：`test(sp): 边界用例与朴素实现对拍`
 
 ### A10 · 模块设计说明（D13–D14，5h）
-`document/模块设计-A.md`：你要写自己的**数据结构说明**（前向星布局图）、**每个算法的思想/伪代码/复杂度/选型理由/与替代方案对比**（为何堆、为何不建 2 倍图、为何 2-opt）、以及你跑的对比数据（与组长 T2 的 `bench_harness` 对齐）。
+`document/模块设计-A.md`：A 要写自己的**数据结构说明**（前向星布局图）、**每个算法的思想/伪代码/复杂度/选型理由/与替代方案对比**（为何堆、为何不建 2 倍图、为何 2-opt）、以及 A 跑的对比数据（与 C T2 的 `bench_harness` 对齐）。
 
 **commit**：`docs(design): 图与路径模块设计说明`
 
@@ -238,9 +238,9 @@ int    tsp_expand_route(const Graph *g, const int *order, int n, int hour,
 每天 09:30 站会：昨天 push 了什么、今天交哪条、卡在哪
 每天收工：cmake --build 通过 → 跑自己的测试 → commit → push（feature/algo-graph）
 D1  A1 完成 → push + 喊 C（他要照 heap.h/sp.h 写 astar.c）
-D5  A4 完成 → push + 通知组长「单点路径可接界面」→ 本周 PR（v0.1）
-D7  A5 完成 → 通知组长「多交通可接」
-D10 A7 完成 → 通知组长「多点环线可接」
+D5  A4 完成 → push + 通知 C「单点路径可接界面」→ 本周 PR（v0.1）
+D7  A5 完成 → 通知 C「多交通可接」
+D10 A7 完成 → 通知 C「多点环线可接」
 D12 全算法 + 测试完成 → 本周 PR（v0.2）
 D14 模块设计定稿
 D18 跟全组打 v1.0
@@ -248,10 +248,10 @@ D18 跟全组打 v1.0
 
 ---
 
-## 6. 答辩你要能讲清的 5 件事
+## 6. 答辩 A 要能讲清的 5 件事
 
 1. 为什么**前向星**而不是指针链表 / `vector<vector<Edge>>`：连续性、O(1) 加边、遍历缓存友好。
-2. Dijkstra 为什么必须配堆（对比你写的 O(V²) 版本）；惰性删除；A\*（C 写的）的启发式**为什么可采纳**（你来 review 它，因为它和你的 Dijkstra 对拍）。
+2. Dijkstra 为什么必须配堆（对比 A 写的 O(V²) 版本）；惰性删除；A\*（C 写的）的启发式**为什么可采纳**（A 来 review 它，因为它和 A 的 Dijkstra 对拍）。
 3. 分层状态图怎么把"多交通混合换乘"化归成最短路；状态数从 V 到 V×3 的代价；换乘边 0 / 候车 60 s 为什么合理。
 4. TSP 为何不能全排列（n=10 → 362.88 万条，n=12 → 4.79 亿条）；2-opt 的改进与复杂度；分支限界的精确性与剪枝条件。
-5. 结合 C 的场所查询讲：**为什么不能按直线距离排序**（你的 Dijkstra 给的是路径距离）。
+5. 结合 C 的场所查询讲：**为什么不能按直线距离排序**（A 的 Dijkstra 给的是路径距离）。
