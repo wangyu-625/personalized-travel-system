@@ -2,7 +2,8 @@
 
 > 版本 v3.0（2026-12-31）。四份清单中的第 1 份。
 > 同目录：`00-AI部分与数据（你）.md`（总纲）、`B-哈希-检索-TopK.md`、`C-压缩-A星-场所查询.md`
-> **时间盘**：D1 = 1 月 1 日，D18 = 1 月 18 日。分支：`feature/algo-graph`。工时约 **59 h**。
+> **时间盘**：D1 = 1 月 1 日，D18 = 1 月 18 日。分支：`feature/algo-graph`。工时约 **62 h**（含 A11 的 3 h 对照基线）。
+> **角色分布（v3.1）**：角色 C 已由组长本人兼任（他在做全部数据/工程/界面/AI 工作的同时，手写 Huffman、A\*、评分、场所查询）。也就是说——**组长既是你的接口消费者，也是 `types.h` 的第二个阅读者**，你的接口改动他会第一个撞上。
 > **你只写纯 C 算法 + 自己的测试 + 自己模块的算法说明**。数据、CMake、SQLite、界面、文档初稿、打包全部由"你（组长）"用 AI 产出并交给你——你**不用**写一行 Qt、不用碰 SQL。
 
 ---
@@ -128,7 +129,7 @@ int    tsp_expand_route(const Graph *g, const int *order, int n, int hour,
 
 ---
 
-## 3. 任务总览（10 项 / 59 h）
+## 3. 任务总览（11 项 / 62 h）
 
 | 编号 | 任务 | 文件 | 工时 | 完成日 | 依赖 |
 |---|---|---|---|---|---|
@@ -142,8 +143,10 @@ int    tsp_expand_route(const Graph *g, const int *order, int n, int hour,
 | A8 | TSP 分支限界（n≤8） | `tsp.c` | 7h | D11 | A6 |
 | A9 | 对拍测试收尾 + 边界用例 | `tests/*` | 4h | D12 | A1–A8 |
 | A10 | 模块设计说明 | `document/模块设计-A.md` | 5h | D14 | A9 |
+| A11 | 暴力基线（Floyd + 全排列 TSP） | `experiments/baseline/{floyd,tsp_perm}.c` | 3h | D10 | A4、A6 |
 
 > 缓冲日 D3、D6、D8、D13。**A1 若 D1 没推，全组三人停摆**（C 的 A\*、场所查询，B 的 Top-K 都要用 `types.h`/`heap.h`）。
+> **A11 说明**：`src/core` 里你写的是 Dijkstra 与近似 TSP；Floyd 和全排列放在 `experiments/baseline/`，只作对照、不进业务——但你报告里“Dijkstra vs Floyd”“层次化近似 vs n!”两组数据要本人跑，故归你。
 
 ---
 
