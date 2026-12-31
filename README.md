@@ -21,15 +21,25 @@
 - 服务设施 ≥ 10 种、数量 ≥ 50 个；内部道路图边数 ≥ 200 条（有向图，交叉口与建筑物为顶点）
 - 系统用户 ≥ 10 人；支持多用户登录
 
+## 技术栈（C / C++）
+
+- **核心算法与数据结构**：纯 C11 静态库 `algo_core`（手写邻接表、二叉堆、哈希表、倒排索引、Trie、Huffman/LZ77；所有核心算法自研，不调用现成最短路/排序/查找/压缩库）
+- **界面与业务层**：C++17 + Qt 6（Widgets、QPainter 地图绘制、QSqlDatabase）
+- **持久化**：SQLite3 + 本地媒体文件；cJSON / tinyxml2 解析初始数据
+- **AIGC**：Qt Network / libcurl 调用多模态大模型 API（附本地动画降级方案）
+- **构建与打包**：CMake + windeployqt → `run.exe`
+
+详细设计见 [`document/需求规格与实现方案.md`](document/需求规格与实现方案.md)。
+
 ## 目录结构
 
 ```
 personalized-travel-system/
-├── source_code/     # 源代码（按模块/算法划分）
+├── source_code/     # CMakeLists.txt、include/（C 接口契约）、src/core/（C 算法）、src/app/（C++/Qt）
 ├── document/        # 需求、概要设计、详细设计、测试、用户手册等 8 项文档
 ├── data/            # 初始批量导入数据、测试数据
-├── tests/           # 测试用例与性能对比结果
-└── run/             # 可执行程序（提交时对应 run.exe / jar）
+├── tests/           # C 单元测试与性能对比程序
+└── run/             # 打包后的 run.exe 与运行资源
 ```
 
 ## 提交规范（2027 年 1 月）
