@@ -1,0 +1,35 @@
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Build outputs
+bin/
+obj/
+out/
+build/
+dist/
+target/
+__pycache__/
+*.py[cod]
+*.class
+*.o
+*.exe
+*.dll
+*.so
+
+# Dependencies
+node_modules/
+venv/
+.venv/
+
+# Runtime / logs
+*.log
+*.tmp
+*.bak
+
+# Credentials
+.env
+*.key
