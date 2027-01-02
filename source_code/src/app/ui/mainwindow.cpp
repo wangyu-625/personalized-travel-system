@@ -1,7 +1,7 @@
 /* U1 · 主框架实现。见 mainwindow.h。 */
 #include "mainwindow.h"
 #include "dbmanager.h"
-#include "mapcanvas.h"
+#include "navpage.h"
 #include "demo_graph.h"
 
 #include <QComboBox>
@@ -10,9 +10,6 @@
 #include <QStatusBar>
 #include <QToolBar>
 #include <QWidget>
-#include <QVBoxLayout>
-#include <QHBoxLayout>
-#include <QPushButton>
 #include <cstring>
 #include <cstdlib>
 
@@ -73,35 +70,13 @@ void MainWindow::build_ui()
     statusBar()->addPermanentWidget(m_status_label);
 }
 
-/* U2 导航页：地图画布 + 缩放按钮。当前画占位网格图，待真实图数据接入。 */
+/* U4 导航页：路线规划交互 + 地图画布（NavigationPage 内聚控件/画布/详情表）。
+ * 当前用占位网格图 + 占位 BFS 打通交互，待 A9/B9/Dijkstra 接入真实数据。 */
 QWidget *MainWindow::build_nav_tab()
 {
-    QWidget *page = new QWidget(this);
-    QVBoxLayout *lay = new QVBoxLayout(page);
-    lay->setContentsMargins(6, 6, 6, 6);
-
-    /* 顶部按钮行：放大 / 缩小 / 重置 + 提示 */
-    QHBoxLayout *btnrow = new QHBoxLayout();
-    QPushButton *b_in  = new QPushButton(QStringLiteral("放大 +"), page);
-    QPushButton *b_out = new QPushButton(QStringLiteral("缩小 -"), page);
-    QPushButton *b_reset = new QPushButton(QStringLiteral("重置视图"), page);
-    btnrow->addWidget(b_in);
-    btnrow->addWidget(b_out);
-    btnrow->addWidget(b_reset);
-    btnrow->addStretch();
-    btnrow->addWidget(new QLabel(QStringLiteral("占位网格图（12×16，待 A9/B9 接入真实图）"), page));
-    lay->addLayout(btnrow);
-
-    /* 画布 */
-    m_map_canvas = new MapCanvas(page);
-    m_map_canvas->set_graph(&m_demo_graph);
-    lay->addWidget(m_map_canvas, 1);
-
-    connect(b_in,  &QPushButton::clicked, m_map_canvas, &MapCanvas::zoom_in);
-    connect(b_out, &QPushButton::clicked, m_map_canvas, &MapCanvas::zoom_out);
-    connect(b_reset, &QPushButton::clicked, m_map_canvas, &MapCanvas::reset_view);
-
-    return page;
+    m_navpage = new NavigationPage(this);
+    m_navpage->set_graph(&m_demo_graph);
+    return m_navpage;
 }
 
 void MainWindow::load_users()

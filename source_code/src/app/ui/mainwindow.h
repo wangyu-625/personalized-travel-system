@@ -12,7 +12,7 @@ class QComboBox;
 class QTabWidget;
 class QLabel;
 class DbManager;
-class MapCanvas;
+class NavigationPage;
 
 class MainWindow : public QMainWindow {
     Q_OBJECT
@@ -43,9 +43,9 @@ private:
 
     QVector<int> m_site_ids;   /* 与 m_site_combo 行一一对应的 site_id */
 
-    /* U2 地图画布与占位演示图（A9 graph_io / B9 导入就绪前使用） */
-    MapCanvas *m_map_canvas = nullptr;
-    Graph      m_demo_graph;
+    /* U2/U4 导航页（内含地图画布）与占位演示图（A9 graph_io / B9 导入就绪前使用） */
+    NavigationPage *m_navpage = nullptr;
+    Graph           m_demo_graph;
 };
 
 #endif /* UI_MAINWINDOW_H */
