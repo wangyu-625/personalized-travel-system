@@ -1,4 +1,4 @@
-/* B1/B6 哈希表测试：基本用例 + 1 万随机串增/查/删与朴素数组对拍 + 重名多值。 */
+/* 哈希表测试：基本用例 + 一万个随机 key 跟朴素数组对拍 + 同名多值 */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -174,6 +174,6 @@ int main(void)
     if (test_10000_vs_naive() != 0) {
         return 1;
     }
-    printf("[test_hash] all B1/B6 cases passed.\n");
+    printf("[test_hash] all cases passed.\n");
     return 0;
 }

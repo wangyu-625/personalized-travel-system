@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
-"""B10 · 数据规模断言脚本（任务书 B-哈希-检索-TopK.md §B10）
+"""检查库里的数据规模够不够（每个指标都写死在这里）
 
-用法：
-    python tools/check_scale.py [db_path]
-默认检查 data/travel.db；全部指标达标退出码 0，任何一条不满足退出码 1。
+用法: python tools/check_scale.py [db_path]
+默认查 data/travel.db，全部达标退出 0，有任何一条不满足退出 1。
 
-硬指标（PPT 第 9 / 17 / 19 页 + 任务书 B10）：
-    1. sites  >= 200
-    2. 每个 site：vertices >= 20（其中 vtype=1 建筑/景点 >= 20）
-    3. 每个 site：服务设施（vtype=2）>= 50 个，且设施类别（去重 category）>= 10 种
-    4. 每个 site：有向边 edges >= 200 条
-    5. users >= 10
-    6. diaries >= 50
+要求:
+  sites >= 200
+  每个 site 的 vertices >= 20, 其中 vtype=1 的建筑/景点 >= 20
+  每个 site 的 vtype=2 服务设施 >= 50, category 去重后 >= 10
+  每个 site 的 edges >= 200
+  users >= 10
+  diaries >= 50
 """
 import sqlite3
 import sys
@@ -34,7 +33,7 @@ def main() -> int:
     db_path = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_DB
     if not db_path.is_file():
         print(f"[FAIL] 数据库不存在: {db_path}")
-        print("       请先运行导入工具（B9 import_to_sqlite）或指定正确的 db_path。")
+        print("       先跑一下导入工具，或者手动传 db 路径。")
         return 1
 
     try:

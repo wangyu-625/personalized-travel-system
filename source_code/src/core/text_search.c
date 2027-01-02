@@ -1,21 +1,16 @@
 /*
- * text_search.c —— B3 手写 KMP/BM + 全文检索
- * 任务书：B-哈希-检索-TopK.md §B3
- * commit: feat(search): 手写 KMP/BM 与全文检索
+ * text_search.c - 手写的 KMP / BM 匹配和全文检索
  *
- * 红线：禁止 strstr/memmem；ts_query 的排序也不能调 qsort，
- *       这里用容量 k 的手写小顶堆做部分选择（O(c log k)）。
+ * 倒排只能说明这些字出现过，是不是连续的还得拿正文再确认一遍，所以有了
+ * ts_query 里的候选 + KMP 复核。取前 k 没用 qsort，自己维护一个大小为 k
+ * 的小顶堆，复杂度 O(c log k)。
  */
 #include "text_search.h"
 
 #include <stdlib.h>
 #include <string.h>
 
-/* =====================================================================
- * 单模式匹配 1：KMP
- *   lps[i] = pat[0..i] 的最长真前缀（同时也是后缀）长度
- *   失配时模式指针按 lps 回退，主串指针不回退 → 最坏 O(n + m)
- * ===================================================================== */
+/* KMP：lps[i] 是 pat[0..i] 的最长相同前后缀长度，失配时模式指针后退，主串不回退 */
 
 static void build_lps(const char *pat, int m, int *lps)
 {
@@ -78,12 +73,8 @@ int kmp_find(const char *text, const char *pat, int *out_pos, int max)
     return count;
 }
 
-/* =====================================================================
- * 单模式匹配 2：BM（坏字符规则）
- *   bc[c] = 字符 c 在模式中最右一次出现的下标（未出现为 -1）
- *   从右向左比较；失配时右移 max(1, j - bc[text[i+j]])
- *   最好 O(n/m)，最坏 O(n·m)（仅坏字符规则时）
- * ===================================================================== */
+/* BM（只用了坏字符规则）：bc[c] 是字符 c 在模式里最后出现的位置，从右往左比，
+   失配时右移 max(1, j - bc[text[i+j]])。最好 O(n/m)，最坏 O(n*m) */
 
 int bm_find(const char *text, const char *pat, int *out_pos, int max)
 {
@@ -163,9 +154,7 @@ static char *lower_dup_if_needed(const char *s)
     return out;
 }
 
-/* =====================================================================
- * 全文检索：候选 → 正文复核计数 → 手写小顶堆取前 k
- * ===================================================================== */
+/* 全文检索：圈候选 -> 回正文数命中 -> 小顶堆取前 k */
 
 typedef struct {
     int docid;
@@ -306,7 +295,7 @@ int ts_query(const InvertedIndex *ii, const char *const *terms, int n_terms,
                 continue;
             }
             const char *needle = (lterms[t] != NULL) ? lterms[t] : terms[t];
-            /* bigram 倒排只保证“字都出现过”，这里用 KMP 在正文上真正确认短语 */
+            /* bigram 只保证字都出现过，这里用 KMP 确认整个词 */
             int c = kmp_count_pre(hay, needle, plen[t], plps[t], NULL, 0);
             if (c > 0) {
                 hits += c;

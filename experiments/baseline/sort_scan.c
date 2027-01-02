@@ -1,20 +1,17 @@
 /*
- * experiments/baseline/sort_scan.c —— B7 暴力基线（仅对照，不进业务！）
+ * sort_scan.c - 对照组，只拿来测性能，别搬进业务代码
  *
- * 本文件只用于给 B3（手写 KMP/BM + 倒排索引全文检索）与 B4（手写最小堆
- * Top-K）当性能/结果对照组：
- *   - qsort 全排序后取前 10：O(n log n)，对比 topk_select 的 O(n log k)；
- *   - 逐篇 strstr 线性扫描：O(D * L)，对比倒排候选 + KMP 确认的 ts_query。
- * 严禁把这里的 qsort / strstr 搬进 source_code/src/core/ 业务代码。
- * 独立编译（不依赖 algo_core）：
- *   gcc -std=c11 -O2 experiments/baseline/sort_scan.c -o build/sort_scan.exe
+ * 一个是 qsort 全排序取前 10，跟 topk_select 的堆做法比；
+ * 一个是逐篇 strstr 扫，跟倒排 + KMP 的 ts_query 比。
+ *
+ * 单独编译：gcc -std=c11 -O2 experiments/baseline/sort_scan.c -o sort_scan
  */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
 
-/* ======================= 基线 1：qsort 全排序取 Top-10 ======================= */
+/* 基线 1：qsort 全排序取前 10 */
 
 typedef struct {
     int id;
@@ -68,7 +65,7 @@ static double bench_qsort_top10(int n, int reps)
     return ms;
 }
 
-/* ======================= 基线 2：逐篇 strstr 全文扫描 ======================= */
+/* 基线 2：逐篇 strstr */
 
 #define BASE_DOCS 53
 #define BASE_DOCLEN 512
@@ -137,7 +134,7 @@ static double bench_strstr_scan(int reps)
 
 int main(void)
 {
-    printf("=== B7 暴力基线（仅作对照组，不参与业务） ===\n");
+    printf("=== 暴力基线（仅作对照） ===\n");
     printf("-- Top-K 对照组：qsort 全排序后取前 10 --\n");
     bench_qsort_top10(10000, 100);
     bench_qsort_top10(100000, 10);

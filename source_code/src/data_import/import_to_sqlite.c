@@ -1,36 +1,29 @@
 /*
- * import_to_sqlite.c —— B9 初始数据批量导入工具（纯 C + cJSON + SQLite3 C API）
- * 任务书：B-哈希-检索-TopK.md §B9
- * commit: feat(import): cJSON 批量导入与三道校验
+ * import_to_sqlite.c - 把 data/raw 和 data/seed 导进 SQLite
  *
- * 功能：
- *   1) 读取 data/raw/site_*.json（200 个景区/校园），按 data/schema.sql 的列
- *      插入 sites / vertices / edges；
- *   2) 读取 data/seed/users.json -> users，data/seed/diaries.json ->
- *      diaries + diary_ratings；
- *   3) 三道校验（不合格行打印 文件:行号 并跳过，不炸整库）：
- *        a. 边端点 from_v/to_v 必须存在于同 site 的有效顶点里（防悬空边）；
- *        b. length > 0、ideal_speed > 0、modes ∈ [1,7]，顶点坐标/类型合法；
- *        c. 同表唯一键不重复：顶点 id、边 id、边 (from_v,to_v)、用户名、
- *           日记 id、评分 (diary_id,user_id)；重复行告警跳过，同时 SQL 用
- *           INSERT OR REPLACE 保证重复导入幂等；
- *   4) 每个文件（每个 site / users.json / diaries.json）各自包在一个事务里，
- *      中途 SQL 失败 ROLLBACK，成功后 COMMIT。
+ * 读 data/raw/site_*.json 写 sites / vertices / edges，读 users.json 写 users，
+ * 读 diaries.json 写 diaries 和 diary_ratings。
  *
- * 主键映射（与 data/schema.sql 注释一致）：
- *   vertices.id      = site_id * 1000000 + JSON vertices[].id（全局唯一主键）
- *   vertices.local_vid = JSON vertices[].id（0..n-1 局部编号）
- *   edges.id         = site_id * 1000000 + JSON edges[].id（全局唯一主键）
- *   edges.from_v/to_v 引用 vertices.local_vid（同 site 内）
+ * 脏数据不让它把整库带崩：校验不过的行打一条“文件:行号”的告警然后跳过。
+ *   - 边的 from_v / to_v 必须在同一个 site 的有效顶点里
+ *   - length、ideal_speed 要大于 0，modes 在 1..7，顶点坐标和 vtype 要合法
+ *   - 唯一键重复的跳过：顶点 id、边 id、边 (from_v,to_v,modes)、用户名、
+ *     日记 id、评分 (diary_id,user_id)
+ * 重复跑是幂等的：每个文件单独一个事务，先删旧数据再插，SQL 用 INSERT OR REPLACE。
  *
- * 编译（依赖 cJSON 与 SQLite amalgamation，均为单文件公开源码）：
+ * id 映射和 data/schema.sql 的注释保持一致：
+ *   vertices.id        = site_id * 1000000 + json 里的 vertices[].id
+ *   vertices.local_vid = json 里的原始编号（0..n-1）
+ *   edges.id           = site_id * 1000000 + json 里的 edges[].id
+ *   edges.from_v/to_v  指向同 site 的 vertices.local_vid
+ *
+ * 编译需要 cJSON 和 SQLite amalgamation：
  *   gcc -std=c11 -O2 -I<sqlite_dir> -I<cjson_dir> \
  *       source_code/src/data_import/import_to_sqlite.c <cjson_dir>/cJSON.c \
  *       <sqlite_dir>/sqlite3.c -o build/import_to_sqlite.exe -lm
  *
- * 用法：
- *   import_to_sqlite [db_path] [raw_dir] [seed_dir] [schema_file]
- * 默认：data/travel.db  data/raw  data/seed  （schema_file 可选；给了就先建表）
+ * 用法：import_to_sqlite [db_path] [raw_dir] [seed_dir] [schema_file]
+ * 默认 data/travel.db、data/raw、data/seed；schema_file 可选，传了就先建表。
  */
 #include "cJSON.h"
 #include "sqlite3.h"
@@ -61,7 +54,7 @@ typedef struct {
     int failed_files;
 } ImportStats;
 
-/* ---------------- 基础工具 ---------------- */
+/* 基础工具 */
 
 static char *read_text_file(const char *path)
 {
@@ -143,7 +136,7 @@ static const char *jget_str(const cJSON *obj, const char *key)
     return it->valuestring;
 }
 
-/* ---------------- JSON 条目行号定位（用于 文件:行号 告警） ---------------- */
+/* JSON 条目行号定位（用于 文件:行号 告警） */
 
 /* lb 指向顶层数组的 '['；返回第 idx 个对象元素的起始行号（从 1 计），失败返回 -1 */
 static int bracket_item_line(const char *text, const char *lb, int idx)
@@ -232,7 +225,7 @@ static int section_item_line(const char *text, const char *key, int idx)
     return bracket_item_line(text, lb, idx);
 }
 
-/* ---------------- 小集合工具（线性即可，单文件规模 <= 数百） ---------------- */
+/* 小集合工具（线性即可，单文件规模 <= 数百） */
 
 static int int_contains(const int *arr, int n, int v)
 {
@@ -250,7 +243,7 @@ static void reset_stmt(sqlite3_stmt *st)
     sqlite3_clear_bindings(st);
 }
 
-/* ---------------- 导入单个 site json ---------------- */
+/* 导入单个 site json */
 
 static int import_site_file(sqlite3 *db, const char *path, ImportStats *st)
 {
@@ -338,7 +331,7 @@ static int import_site_file(sqlite3 *db, const char *path, ImportStats *st)
     }
     reset_stmt(st_site);
 
-    /* ---- 顶点：校验后插入，记录有效 local_vid 供边端点校验 ---- */
+    /* 顶点：校验后插入，记录有效 local_vid 供边端点校验 */
     const cJSON *verts = cJSON_GetObjectItemCaseSensitive(root, "vertices");
     int nv = cJSON_IsArray(verts) ? cJSON_GetArraySize(verts) : 0;
     int *valid_vids = (int *)malloc((size_t)(nv > 0 ? nv : 1) * sizeof(int));
@@ -415,7 +408,7 @@ static int import_site_file(sqlite3 *db, const char *path, ImportStats *st)
         reset_stmt(st_vert);
     }
 
-    /* ---- 边：三道校验 ---- */
+    /* 边：三道校验 */
     const cJSON *edges = cJSON_GetObjectItemCaseSensitive(root, "edges");
     int ne = cJSON_IsArray(edges) ? cJSON_GetArraySize(edges) : 0;
     int cap_e = (ne > 0) ? ne : 1;
@@ -485,9 +478,8 @@ static int import_site_file(sqlite3 *db, const char *path, ImportStats *st)
             st->skipped_rows++;
             continue;
         }
-        /* 校验 3：同表唯一键不重复。
-           edges 的主键是 id；同一 (from_v,to_v) 允许并行多条边（步行/自行车/电瓶车
-           分属不同道路层，modes 不同），只有 (from_v,to_v,modes) 完全相同才判重复。 */
+        /* 校验 3：唯一键别重复。edges 本身以 id 为主键，但同一个 (from_v,to_v)
+           可能有好几种 modes 的平行边，所以这里按 (from_v,to_v,modes) 判重 */
         if (int_contains(seen_eids, nseen, eid)) {
             snprintf(msg, sizeof(msg), "边 id=%d 在本文件重复，跳过重复行", eid);
             warn_row(path, line, msg);
@@ -569,7 +561,7 @@ fail_file:
     return 0;
 }
 
-/* ---------------- users.json ---------------- */
+/* users.json */
 
 static int import_users_file(sqlite3 *db, const char *path, ImportStats *st)
 {
@@ -688,7 +680,7 @@ static int import_users_file(sqlite3 *db, const char *path, ImportStats *st)
     return 0;
 }
 
-/* ---------------- diaries.json ---------------- */
+/* diaries.json */
 
 typedef struct {
     sqlite3 *db;
@@ -866,7 +858,7 @@ static int import_diaries_file(sqlite3 *db, const char *path, ImportStats *st)
         reset_stmt(ins_diary);
         st->diaries++;
 
-        /* 覆盖该日记的旧评分，再插入新评分（按 (diary_id,user_id) 去重） */
+        /* 先把这篇日记的旧评分删掉再重新插，避免重复 */
         sqlite3_bind_int(ds.del_ratings, 1, did);
         sqlite3_step(ds.del_ratings);
         reset_stmt(ds.del_ratings);
@@ -929,7 +921,7 @@ static int import_diaries_file(sqlite3 *db, const char *path, ImportStats *st)
     return 0;
 }
 
-/* ---------------- 目录枚举 data/raw/site_*.json ---------------- */
+/* 目录枚举 data/raw/site_*.json */
 
 static int cmp_str_ptr(const void *a, const void *b)
 {
@@ -1022,7 +1014,7 @@ static int list_site_files(const char *dir, char ***out_paths, int *out_n)
     return 0;
 }
 
-/* ---------------- 建表 + 主流程 ---------------- */
+/* 建表 + 主流程 */
 
 static int apply_schema_file(sqlite3 *db, const char *path)
 {

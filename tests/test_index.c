@@ -1,4 +1,4 @@
-/* B2 倒排索引 + B3 手写 KMP/BM 与全文检索测试（含与暴力实现对拍）。 */
+/* 倒排索引和全文检索的测试，KMP/BM、ts_query 都跟暴力实现比对过 */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -11,7 +11,7 @@
     if (!(cond)) { printf("FAIL: %s (line %d)\n", msg, __LINE__); return 1; } \
 } while (0)
 
-/* ---------------- 通用小工具 ---------------- */
+/* 通用小工具 */
 
 static int tok_is(const char *text, const char *const *expect, int en)
 {
@@ -71,7 +71,7 @@ static int naive_count(const char *text, const char *pat)
     return c;
 }
 
-/* ---------------- B2 切词 ---------------- */
+/* 切词 */
 
 static int test_tokenize(void)
 {
@@ -108,7 +108,7 @@ static int test_tokenize(void)
     return 0;
 }
 
-/* ---------------- B2 倒排索引基础用例 ---------------- */
+/* 倒排索引基础用例 */
 
 static int test_index_basic(void)
 {
@@ -203,7 +203,7 @@ static int test_index_basic(void)
     return 0;
 }
 
-/* ---------------- B2 文档增删压力 + 与朴素集合并行 ---------------- */
+/* 文档增删压力 + 与朴素集合并行 */
 
 static int test_index_stress(void)
 {
@@ -273,7 +273,7 @@ static int test_index_stress(void)
     return 0;
 }
 
-/* ---------------- B3 KMP / BM 单模式匹配 ---------------- */
+/* KMP / BM 单模式匹配 */
 
 static int naive_positions(const char *text, const char *pat, int *pos, int max)
 {
@@ -381,7 +381,7 @@ static int test_kmp_bm_random(void)
     return 0;
 }
 
-/* ---------------- B3 ts_query / ts_refine 对拍 ---------------- */
+/* ts_query / ts_refine 对拍 */
 
 typedef struct {
     int id;
@@ -567,7 +567,7 @@ static int test_ts_query_vs_brute(void)
     return 0;
 }
 
-/* ---------------- 耗时对比：倒排 + KMP vs 逐篇 strstr ---------------- */
+/* 耗时对比：倒排 + KMP vs 逐篇 strstr */
 
 static int test_search_timing(void)
 {
@@ -749,7 +749,7 @@ static int test_long_text_and_edges(void)
     return 0;
 }
 
-/* ---------------- 入口 ---------------- */
+/* 入口 */
 
 int main(void)
 {
@@ -764,14 +764,14 @@ int main(void)
         test_search_timing
     };
     const char *names[] = {
-        "B2 ii_tokenize",
-        "B2 inverted index basic",
-        "B2 stress vs naive",
-        "B3 kmp/bm basic",
-        "B3 kmp/bm 1000 random vs naive",
-        "B3 ts_query/ts_refine vs brute",
-        "B6 long text & edges",
-        "B3 search timing"
+        "ii_tokenize",
+        "inverted index basic",
+        "stress vs naive",
+        "kmp/bm basic",
+        "kmp/bm 1000 random vs naive",
+        "ts_query/ts_refine vs brute",
+        "long text & edges",
+        "search timing"
     };
     int nt = (int)(sizeof(tests) / sizeof(tests[0]));
     for (int i = 0; i < nt; ++i) {
@@ -788,6 +788,6 @@ int main(void)
     timing_scaled(500, 200);
     timing_scaled(2000, 60);
     timing_scaled(5000, 25);
-    printf("[test_index] all B2/B3 cases passed.\n");
+    printf("[test_index] all cases passed.\n");
     return 0;
 }

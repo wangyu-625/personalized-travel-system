@@ -1,6 +1,9 @@
 /*
- * index.c —— B1 拉链哈希表 + B2 倒排索引
- * 任务书：B-哈希-检索-TopK.md
+ * index.c - 拉链哈希表 + 倒排索引
+ *
+ * 哈希表就是数组加单链表，一个 key 允许挂多个 value，删的时候只删对应那个。
+ * 倒排存 term -> posting 链表，posting 里是 (doc_slot, tf)，正文另存一份。
+ * 检索时先用 bigram 倒排圈出候选，再交给 text_search.c 去正文里核对。
  */
 #include "index.h"
 
@@ -8,9 +11,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* =====================================================================
- * B1 拉链哈希表：桶内单链表，允许同名多值
- * ===================================================================== */
+/* 哈希表 */
 
 typedef struct HNode {
     char *key;
@@ -192,10 +193,7 @@ void ht_free(HashMap *m)
     free(m);
 }
 
-/* =====================================================================
- * B2 倒排索引：term -> posting(doc_slot, tf)，并保存正文副本
- * 设计说明见 document/模块设计-B.md §2
- * ===================================================================== */
+/* 倒排索引 */
 
 typedef struct Posting {
     int doc_slot;              /* docs[] 下标；docid 由 docs[doc_slot].docid 取得 */
@@ -213,7 +211,7 @@ typedef struct DocEntry {
     int docid;
     char *text;                /* 正文副本；NULL 表示仅经 ii_add_term 登记、无正文 */
     int text_len;              /* 正文字节数 */
-    int doc_tokens;            /* 切词个数（文档长度，留给 TF-IDF 改进） */
+    int doc_tokens;            // 切出来的词数，目前没用上，以后算 TF-IDF 可能用得到
     int active;
 } DocEntry;
 
@@ -236,8 +234,8 @@ struct InvertedIndex {
     int free_doc_n;
     int free_doc_cap;
 
-    /* 查询期暂存区：只增不缩；计数在每次查询结束前按 touched 表清零，
-       因此单次查询代价只与命中的 posting 数有关，不做 O(doc_n) 全表清零。 */
+    /* 查询时用的计数数组，只增不缩。每次查完按 touched 里的下标清回去，
+       省得每次 memset 整个数组。 */
     int *cnt_kw;
     int *cnt_sub;
     int *touched_kw;
@@ -245,7 +243,7 @@ struct InvertedIndex {
     int scratch_cap;
 };
 
-/* ---------------- 小工具 ---------------- */
+/* 杂项工具 */
 
 static char *dup_str(const char *s)
 {
@@ -350,7 +348,7 @@ static int is_cjk_letter(int cp)
     return cp >= 0x2E80 && !is_wide_punct(cp);
 }
 
-/* ---------------- 切词 ---------------- */
+/* 切词 */
 
 typedef struct {
     char **items;
@@ -539,7 +537,7 @@ static char *norm_copy(const char *s)
     return out;
 }
 
-/* ---------------- 生命周期 ---------------- */
+/* 建表、销毁、增删 */
 
 InvertedIndex *ii_create(void)
 {
@@ -780,7 +778,7 @@ int ii_remove_doc(InvertedIndex *ii, int docid)
         return -1;
     }
 
-    /* 遍历全部词条，摘掉指向该 slot 的 posting（方案见模块设计说明 §2.4） */
+    /* 把指向这个 slot 的 posting 都摘掉，空的词条也一并清掉 */
     for (int i = 0; i < ii->term_n; ++i) {
         TermEntry *te = &ii->terms[i];
         if (te->term == NULL) {
@@ -838,7 +836,7 @@ int ii_term_count(const InvertedIndex *ii)
     return (ii == NULL) ? 0 : ii->term_live;
 }
 
-/* ---------------- 候选集合查询 ---------------- */
+/* 候选查询 */
 
 static int ii_ensure_scratch(InvertedIndex *ii, int need)
 {
@@ -911,8 +909,8 @@ int ii_candidates(const InvertedIndex *cii, const char *const *terms, int n_term
             continue;
         }
 
-        /* 整词不在词典（例如用户输入“银杏大道”四个字）：拆成 bigram/英文子词，
-           子词 posting 求交，作为该关键词的候选集 */
+        /* 整词不在词典里（比如用户直接搜“银杏大道”），就拆成 bigram / 英文子词，
+           把各子词的 posting 取交集当候选 */
         char **sub = NULL;
         int nsub = 0;
         if (ii_tokenize(norm, &sub, &nsub) != 0) {
@@ -969,7 +967,7 @@ int ii_candidates(const InvertedIndex *cii, const char *const *terms, int n_term
         ii->cnt_kw[ii->touched_kw[k]] = 0;
     }
 
-    /* 输出按 docid 升序，仅为确定性；不是相关性排序（打分排序由 ts_query 负责） */
+    /* 按 docid 升序输出，只是让结果稳定，跟相关性无关 */
     for (int i = 1; i < written; ++i) {
         int v = out_ids[i];
         int j = i - 1;

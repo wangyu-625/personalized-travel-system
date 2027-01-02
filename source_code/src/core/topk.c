@@ -1,18 +1,11 @@
 /*
- * topk.c —— B4 Top-K 部分排序 + 增量更新
- * 任务书：B-哈希-检索-TopK.md §B4
- * commit: feat(topk): 最小堆 Top-K 与增量更新
+ * topk.c - Top-K 选择 + 增量更新
  *
- * 说明：A 的 include/heap.h（W2 交付）尚未合入本分支，这里按冻结契约的
- *       “容量受限最小堆 + sift_up / sift_down / replace_root”语义内联了
- *       同构的手写二叉堆（仅本文件 static 使用，不对外暴露另一套堆接口）。
- *       A 的 heap.h 合入后，可把下面 3 个 static 函数替换为 heap_* 调用，
- *       对外行为与复杂度不变。
+ * 排序键是 (score 降序, id 升序)。堆容量 k，堆顶放当前留下的最差的那个，
+ * 新元素比堆顶好就换掉堆顶再下沉。O(n log k)，额外空间 O(k)。
  *
- * 关键点：
- *   - 排序键 = (score 降序, id 升序)；堆顶是“当前保留的前 k 名里最差的一个”
- *   - 遍历 n 个元素，堆满后仅当新元素比堆顶更好才 replace_root
- *   - 复杂度 O(n log k)、额外空间 O(k)，不经过完全排序
+ * 注意：堆操作没有调 heap.h，因为 A 那边还没合过来，先在本文件里 static
+ * 写了一份，等 heap 合入以后把这几个函数换成 heap_* 的调用就行。
  */
 #include "topk.h"
 

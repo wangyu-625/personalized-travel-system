@@ -1,4 +1,4 @@
-/* B5 分支限界测试：与全排列暴力基线逐组对拍 + n=8 性能 + 精确 ≤ 2-opt ≤ 最近邻。 */
+/* TSP 精确解测试：跟全排列逐组比对，n=8 看性能，顺便验 精确 <= 2-opt <= 最近邻 */
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -11,7 +11,7 @@
 #include <windows.h>
 #endif
 
-/* 高精度计时（微秒）：Windows 下 clock() 只有毫秒级/偶发 1ms 跳变，不适合小规模 TSP 计时 */
+/* 计时用微秒。Windows 的 clock() 精度只有毫秒，小规模 TSP 根本量不出来 */
 static double now_us(void)
 {
 #ifdef _WIN32
@@ -330,7 +330,7 @@ static int test_growth_and_timing(void)
     return 0;
 }
 
-/* B5/B6 对比表数据：全排列基线 / 分支限界精确解 / 最近邻+2-opt 三方对照 */
+/* 三方对照表：全排列 / 分支限界 / 最近邻+2-opt */
 static int test_three_way_table(void)
 {
     const int cases = 30;
@@ -395,11 +395,11 @@ int main(void)
         test_three_way_table
     };
     const char *names[] = {
-        "B5 basic & boundaries",
-        "B5 n=5/6/7 vs full permutation",
-        "B5 exact <= 2-opt <= NN (20 x n=8)",
-        "B5 node growth & timing",
-        "B6 three-way TSP table"
+        "basic & boundaries",
+        "n=5/6/7 vs full permutation",
+        "exact <= 2-opt <= NN (20 x n=8)",
+        "node growth & timing",
+        "three-way TSP table"
     };
     for (int i = 0; i < 5; ++i) {
         if (tests[i]() != 0) {
@@ -408,6 +408,6 @@ int main(void)
         }
         printf("[test_tsp_exact] PASS: %s\n", names[i]);
     }
-    printf("[test_tsp_exact] all B5 cases passed.\n");
+    printf("[test_tsp_exact] all cases passed.\n");
     return 0;
 }

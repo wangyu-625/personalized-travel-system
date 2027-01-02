@@ -1,4 +1,4 @@
-/* B4 Top-K 测试：与 qsort 全排序对拍 + 动态增量更新 + 耗时对比。 */
+/* Top-K 测试：跟 qsort 全排序对拍，另外测了增量更新和耗时 */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -293,10 +293,10 @@ int main(void)
         test_timing
     };
     const char *names[] = {
-        "B4 basic & boundaries",
-        "B4 10000 random vs qsort",
-        "B4 incremental 500 updates",
-        "B4 timing table"
+        "basic & boundaries",
+        "10000 random vs qsort",
+        "incremental 500 updates",
+        "timing table"
     };
     for (int i = 0; i < 4; ++i) {
         if (tests[i]() != 0) {
@@ -305,6 +305,6 @@ int main(void)
         }
         printf("[test_topk] PASS: %s\n", names[i]);
     }
-    printf("[test_topk] all B4 cases passed.\n");
+    printf("[test_topk] all cases passed.\n");
     return 0;
 }
