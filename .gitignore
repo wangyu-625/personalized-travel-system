@@ -30,6 +30,12 @@ venv/
 *.tmp
 *.bak
 
+# Generated databases (regenerate via data/schema.sql + tools/import_seed.py)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
 # Credentials
 .env
 *.key
