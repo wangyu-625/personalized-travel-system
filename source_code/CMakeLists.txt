@@ -65,6 +65,7 @@ if(Qt6_FOUND)
     list(APPEND APP_SRCS
         src/app/services/convert.cpp
         src/app/services/services.cpp
+        src/app/ui/mapcanvas.cpp
         src/app/ui/mainwindow.cpp
         src/app/ui/mainwindow.h   # 含 Q_OBJECT，交给 AUTOMOC
     )
