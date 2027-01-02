@@ -23,13 +23,42 @@ target_compile_options(algo_core PRIVATE
 )
 
 # ---------------------------------------------------------------------------
+# S4 数据访问层：dbmanager（纯 C + SQLite，不依赖 Qt，可独立单测）
+# ---------------------------------------------------------------------------
+find_package(SQLite3 QUIET)
+if(NOT SQLite3_FOUND)
+    # 回退：直接找库（MinGW/MSYS 环境常见）
+    find_library(SQLITE3_LIBRARIES NAMES sqlite3 sqlite3.lib)
+    find_path(SQLITE3_INCLUDE_DIRS NAMES sqlite3.h)
+endif()
+
+add_library(dbmanager STATIC "${CMAKE_CURRENT_SOURCE_DIR}/src/app/dbmanager.c")
+target_include_directories(dbmanager PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
+if(SQLite3_FOUND)
+    if(TARGET SQLite3::SQLite3)
+        target_link_libraries(dbmanager PUBLIC SQLite3::SQLite3)
+    else()
+        target_link_libraries(dbmanager PUBLIC SQLite::SQLite3)
+    endif()
+elseif(SQLITE3_LIBRARIES AND SQLITE3_INCLUDE_DIRS)
+    target_include_directories(dbmanager PUBLIC ${SQLITE3_INCLUDE_DIRS})
+    target_link_libraries(dbmanager PUBLIC ${SQLITE3_LIBRARIES})
+else()
+    message(WARNING "sqlite3 not found: dbmanager target will not link (install sqlite3 dev libs).")
+endif()
+target_compile_options(dbmanager PRIVATE
+    $<$<C_COMPILER_ID:GNU,Clang>:-Wall -Wextra>
+    $<$<C_COMPILER_ID:MSVC>:/W3>
+)
+
+# ---------------------------------------------------------------------------
 # 可执行空壳：Qt6 就绪时构建 GUI，否则构建控制台空壳，保证 W1 即可 cmake --build
 # ---------------------------------------------------------------------------
 find_package(Qt6 QUIET COMPONENTS Widgets Sql Network)
 
 add_executable(travel_app src/app/main.cpp)
 set_target_properties(travel_app PROPERTIES OUTPUT_NAME "run")
-target_link_libraries(travel_app PRIVATE algo_core)
+target_link_libraries(travel_app PRIVATE algo_core dbmanager)
 
 if(Qt6_FOUND)
     target_compile_definitions(travel_app PRIVATE HAVE_QT6)
