@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "username": "lin_yue",
+    "password_hash": "6f5dcb476f9edebf6c0fe9480b4e71893757f400cf9d9ddd177010d77186965e",
+    "salt": "lin_yue_salt",
+    "interest_tags": "摄影,骑行",
+    "created_at": "2026-11-04 10:40:00"
+  },
+  {
+    "id": 2,
+    "username": "chen_hao",
+    "password_hash": "365777c0a78123286ebfae7eb167962242b2d11adab1f630e962821e86a30023",
+    "salt": "chen_hao_salt",
+    "interest_tags": "夜市,古镇,图书馆",
+    "created_at": "2026-11-10 10:20:00"
+  },
+  {
+    "id": 3,
+    "username": "zhao_yu",
+    "password_hash": "6e2806eee0930417078fac1c0f63af22b38263077c260f3417553c5da976224e",
+    "salt": "zhao_yu_salt",
+    "interest_tags": "植物园,图书馆",
+    "created_at": "2026-11-16 10:17:00"
+  },
+  {
+    "id": 4,
+    "username": "wang_fang",
+    "password_hash": "32dae939b6dda05764eaa3fe968ba9ae8810a0ad74eea2da9860fa0a2d933ee0",
+    "salt": "wang_fang_salt",
+    "interest_tags": "美食,图书馆,自然风光",
+    "created_at": "2026-11-05 10:12:00"
+  },
+  {
+    "id": 5,
+    "username": "liu_yang",
+    "password_hash": "785dad0abf295be5a8bb2aa00324698c24f0baa4b063841e3c382865d53c3e8d",
+    "salt": "liu_yang_salt",
+    "interest_tags": "骑行,图书馆",
+    "created_at": "2026-11-24 10:46:00"
+  },
+  {
+    "id": 6,
+    "username": "sun_qi",
+    "password_hash": "9115e1f11fe04389c6a798f492fd35cf120e1b81eb34f7e99690f1787f1601c9",
+    "salt": "sun_qi_salt",
+    "interest_tags": "古镇,咖啡",
+    "created_at": "2026-11-09 10:37:00"
+  },
+  {
+    "id": 7,
+    "username": "zhou_yun",
+    "password_hash": "f9342b3605fea2a8fe31ca6a4b1fb5e64e4005e283c0f9de894a71dcae32c557",
+    "salt": "zhou_yun_salt",
+    "interest_tags": "植物园,古镇,咖啡",
+    "created_at": "2026-11-27 10:37:00"
+  },
+  {
+    "id": 8,
+    "username": "wu_ming",
+    "password_hash": "2f5218d41d4f92c7dfc97da655d6741eea32078ec524f939cf7e85e200f04605",
+    "salt": "wu_ming_salt",
+    "interest_tags": "夜市,骑行,古镇",
+    "created_at": "2026-11-27 10:39:00"
+  },
+  {
+    "id": 9,
+    "username": "zheng_xin",
+    "password_hash": "ec310eb30323ab2af4a43989d6ac3329fc9630d5336d19f431a6430937978410",
+    "salt": "zheng_xin_salt",
+    "interest_tags": "古镇,摄影,美食",
+    "created_at": "2026-11-20 10:47:00"
+  },
+  {
+    "id": 10,
+    "username": "guo_le",
+    "password_hash": "f9a006e7b381fd40eef8b5101e6e3fe3420dba13f5804a24bf5512f5ac546f1a",
+    "salt": "guo_le_salt",
+    "interest_tags": "摄影,夜市",
+    "created_at": "2026-11-14 10:47:00"
+  },
+  {
+    "id": 11,
+    "username": "he_ping",
+    "password_hash": "1d3379ee290f57e3e44338a186d88f85a2a60351e4e5ef45695dc42d29e55e3f",
+    "salt": "he_ping_salt",
+    "interest_tags": "夜市,观星,人文历史",
+    "created_at": "2026-11-25 10:02:00"
+  },
+  {
+    "id": 12,
+    "username": "xu_tao",
+    "password_hash": "d5400acd0d7e1c7b3d2fa21efdeeae166c33db34b37d37b00c7138bbb0ddeffd",
+    "salt": "xu_tao_salt",
+    "interest_tags": "美食,夜市",
+    "created_at": "2026-11-21 10:19:00"
+  }
+]
