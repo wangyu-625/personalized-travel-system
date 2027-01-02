@@ -1,0 +1,1464 @@
+[
+  {
+    "id": 1,
+    "author_id": 12,
+    "destination_id": 100,
+    "title": "周末打卡杭州明德医科大学",
+    "tags": "自习,骑行",
+    "content": "趁着没课来杭州明德医科大学转了一圈，把主要建筑都走了一遍。办公楼2周围的绿荫道很适合散步，走到头正好一圈。在食堂门口的小吃车买了杯豆浆，配两个包子刚好。银杏道上人不多，阳光穿过树叶洒下来，坐了一下午都不腻。如果人多建议早点出发，避开高峰。",
+    "media_paths": "",
+    "views": 466,
+    "avg_rating": 3.8,
+    "ratings": [
+      {
+        "user_id": 3,
+        "score": 3
+      },
+      {
+        "user_id": 10,
+        "score": 5
+      },
+      {
+        "user_id": 1,
+        "score": 4
+      },
+      {
+        "user_id": 9,
+        "score": 3
+      },
+      {
+        "user_id": 2,
+        "score": 4
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-21 14:17:00"
+  },
+  {
+    "id": 2,
+    "author_id": 8,
+    "destination_id": 76,
+    "title": "杭州明德学院半日骑行记",
+    "tags": "自习,骑行",
+    "content": "早上八点从北门进校，人还不多，空气很清爽。在宿舍楼5里待了一下午，安静得能听见翻书声。整体很推荐，下次还来。",
+    "media_paths": "",
+    "views": 470,
+    "avg_rating": 4.0,
+    "ratings": [
+      {
+        "user_id": 12,
+        "score": 3
+      },
+      {
+        "user_id": 6,
+        "score": 5
+      },
+      {
+        "user_id": 4,
+        "score": 4
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-28 08:21:00"
+  },
+  {
+    "id": 3,
+    "author_id": 10,
+    "destination_id": 102,
+    "title": "周末打卡成都青梧外国语大学",
+    "tags": "校园,银杏",
+    "content": "周末的成都青梧外国语大学比想象中安静，适合慢慢逛。实验楼2周围的绿荫道很适合散步，走到头正好一圈。在食堂门口的小吃车买了杯豆浆，配两个包子刚好。在实验楼2门口拍了半天照，红砖墙配蓝天特别出片。下午在教学楼的自习室刷了三章题，效率意外地高。下午在教学楼的自习室刷了三章题，效率意外地高。山顶的风大，带了件外套完全正确。日落时整片山谷被镀上金色，大家都举着手机拍。如果人多建议早点出发，避开高峰。",
+    "media_paths": "",
+    "views": 276,
+    "avg_rating": 4.7,
+    "ratings": [
+      {
+        "user_id": 3,
+        "score": 5
+      },
+      {
+        "user_id": 11,
+        "score": 5
+      },
+      {
+        "user_id": 2,
+        "score": 4
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-23 13:10:00"
+  },
+  {
+    "id": 4,
+    "author_id": 8,
+    "destination_id": 66,
+    "title": "哈尔滨紫竹大学逛吃记录",
+    "tags": "自习,美食",
+    "content": "第一次来哈尔滨紫竹大学，路线是朋友推荐的，果然没踩坑。在礼堂1门口拍了半天照，红砖墙配蓝天特别出片。银杏道上人不多，阳光穿过树叶洒下来，坐了一下午都不腻。这一趟值回票价，累但开心。",
+    "media_paths": "",
+    "views": 188,
+    "avg_rating": 4.5,
+    "ratings": [
+      {
+        "user_id": 2,
+        "score": 4
+      },
+      {
+        "user_id": 3,
+        "score": 5
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-18 09:26:00"
+  },
+  {
+    "id": 5,
+    "author_id": 1,
+    "destination_id": 134,
+    "title": "长沙云杉学院半日骑行记",
+    "tags": "骑行,自习",
+    "content": "第一次来长沙云杉学院，路线是朋友推荐的，果然没踩坑。实验楼3周围的绿荫道很适合散步，走到头正好一圈。在食堂门口的小吃车买了杯豆浆，配两个包子刚好。如果人多建议早点出发，避开高峰。",
+    "media_paths": "",
+    "views": 722,
+    "avg_rating": 4.3,
+    "ratings": [
+      {
+        "user_id": 12,
+        "score": 5
+      },
+      {
+        "user_id": 6,
+        "score": 4
+      },
+      {
+        "user_id": 4,
+        "score": 4
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-27 13:38:00"
+  },
+  {
+    "id": 6,
+    "author_id": 7,
+    "destination_id": 154,
+    "title": "在天津兰亭科技大学的一天",
+    "tags": "银杏,自习",
+    "content": "周末的天津兰亭科技大学比想象中安静，适合慢慢逛。绕着宿舍楼1走了一圈，内部布局比想象中大。把路线记下来了，下回带同学再来。",
+    "media_paths": "",
+    "views": 700,
+    "avg_rating": 4.2,
+    "ratings": [
+      {
+        "user_id": 5,
+        "score": 4
+      },
+      {
+        "user_id": 2,
+        "score": 5
+      },
+      {
+        "user_id": 4,
+        "score": 4
+      },
+      {
+        "user_id": 10,
+        "score": 4
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-15 19:39:00"
+  },
+  {
+    "id": 7,
+    "author_id": 1,
+    "destination_id": 6,
+    "title": "在成都紫竹师范大学的一天",
+    "tags": "自习,银杏",
+    "content": "早上八点从南门进校，人还不多，空气很清爽。在办公楼2里待了一下午，安静得能听见翻书声。食堂新开的窗口阿姨手不抖，给菜很实在。图书馆前那排银杏全黄了，风一吹满地金叶，随手一拍就是壁纸。这一趟值回票价，累但开心。",
+    "media_paths": "",
+    "views": 736,
+    "avg_rating": 4.7,
+    "ratings": [
+      {
+        "user_id": 10,
+        "score": 4
+      },
+      {
+        "user_id": 9,
+        "score": 5
+      },
+      {
+        "user_id": 12,
+        "score": 5
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-23 19:46:00"
+  },
+  {
+    "id": 8,
+    "author_id": 8,
+    "destination_id": 196,
+    "title": "杭州白鹭师范大学逛吃记录",
+    "tags": "美食,校园",
+    "content": "早上八点从东门进校，人还不多，空气很清爽。绕着宿舍楼1走了一圈，内部布局比想象中大。在宿舍楼1里待了一下午，安静得能听见翻书声。傍晚的操场全是跑步的人，跟着跑了两圈很解压。图书馆五楼靠窗的位置要早点去占，晚了就没了。回程坐了段电瓶车，省下不少脚力。山顶的小庙香火很旺，顺手许了个愿。整体很推荐，下次还来。",
+    "media_paths": "",
+    "views": 865,
+    "avg_rating": 4.3,
+    "ratings": [
+      {
+        "user_id": 12,
+        "score": 5
+      },
+      {
+        "user_id": 6,
+        "score": 5
+      },
+      {
+        "user_id": 11,
+        "score": 3
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-06 18:57:00"
+  },
+  {
+    "id": 9,
+    "author_id": 10,
+    "destination_id": 46,
+    "title": "在南昌东华大学的一天",
+    "tags": "自习,美食",
+    "content": "趁着没课来南昌东华大学转了一圈，把主要建筑都走了一遍。绕着体育馆1走了一圈，内部布局比想象中大。中午在食堂二楼吃了麻辣香锅，排队的人不少但翻台很快。如果人多建议早点出发，避开高峰。",
+    "media_paths": "",
+    "views": 557,
+    "avg_rating": 4.5,
+    "ratings": [
+      {
+        "user_id": 2,
+        "score": 4
+      },
+      {
+        "user_id": 6,
+        "score": 5
+      },
+      {
+        "user_id": 12,
+        "score": 5
+      },
+      {
+        "user_id": 1,
+        "score": 4
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-22 20:37:00"
+  },
+  {
+    "id": 10,
+    "author_id": 3,
+    "destination_id": 119,
+    "title": "带爸妈游贵阳洞庭风景区",
+    "tags": "景区,徒步",
+    "content": "跟朋友约好周末爬贵阳洞庭风景区，六点就出门了。缆车排了半小时，上来之后视野一下子打开了。整体很推荐，下次还来。",
+    "media_paths": "",
+    "views": 588,
+    "avg_rating": 3.5,
+    "ratings": [
+      {
+        "user_id": 4,
+        "score": 4
+      },
+      {
+        "user_id": 10,
+        "score": 3
+      },
+      {
+        "user_id": 9,
+        "score": 3
+      },
+      {
+        "user_id": 7,
+        "score": 4
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-20 11:55:00"
+  },
+  {
+    "id": 11,
+    "author_id": 11,
+    "destination_id": 85,
+    "title": "厦门栖霞风景区两日游",
+    "tags": "观景,景区",
+    "content": "跟朋友约好周末爬厦门栖霞风景区，六点就出门了。半山的茶歇点东西偏贵，建议自己带水。这一趟值回票价，累但开心。",
+    "media_paths": "",
+    "views": 164,
+    "avg_rating": 4.0,
+    "ratings": [
+      {
+        "user_id": 5,
+        "score": 4
+      },
+      {
+        "user_id": 6,
+        "score": 4
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-25 14:04:00"
+  },
+  {
+    "id": 12,
+    "author_id": 4,
+    "destination_id": 141,
+    "title": "徒步福州天目景区全记录",
+    "tags": "观景,徒步",
+    "content": "福州天目景区比照片里更壮观，进门就被山景震住了。导览图上的环线比想象中长，走了三个多小时。这一趟值回票价，累但开心。",
+    "media_paths": "",
+    "views": 420,
+    "avg_rating": 4.7,
+    "ratings": [
+      {
+        "user_id": 6,
+        "score": 5
+      },
+      {
+        "user_id": 5,
+        "score": 5
+      },
+      {
+        "user_id": 7,
+        "score": 4
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-28 19:55:00"
+  },
+  {
+    "id": 13,
+    "author_id": 3,
+    "destination_id": 61,
+    "title": "徒步厦门洞庭公园全记录",
+    "tags": "亲子,缆车",
+    "content": "坐大巴到厦门洞庭公园已经是上午十点，检票口排了二十分钟。半山的茶歇点东西偏贵，建议自己带水。缆车排了半小时，上来之后视野一下子打开了。下午沿湖边的栈道慢慢走，逆光拍剪影特别好看。清晨的云海从脚边翻过去，等日出的人都安静了下来。山顶的风大，带了件外套完全正确。整体很推荐，下次还来。",
+    "media_paths": "",
+    "views": 106,
+    "avg_rating": 4.0,
+    "ratings": [
+      {
+        "user_id": 5,
+        "score": 4
+      },
+      {
+        "user_id": 1,
+        "score": 4
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-16 13:38:00"
+  },
+  {
+    "id": 14,
+    "author_id": 7,
+    "destination_id": 97,
+    "title": "上海玉泉森林公园日出攻略",
+    "tags": "亲子,徒步",
+    "content": "坐大巴到上海玉泉森林公园已经是上午十点，检票口排了二十分钟。缆车排了半小时，上来之后视野一下子打开了。整体很推荐，下次还来。",
+    "media_paths": "",
+    "views": 337,
+    "avg_rating": 4.5,
+    "ratings": [
+      {
+        "user_id": 10,
+        "score": 4
+      },
+      {
+        "user_id": 9,
+        "score": 5
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-28 20:32:00"
+  },
+  {
+    "id": 15,
+    "author_id": 10,
+    "destination_id": 39,
+    "title": "郑州天目古镇日出攻略",
+    "tags": "观景,徒步",
+    "content": "坐大巴到郑州天目古镇已经是上午十点，检票口排了二十分钟。缆车排了半小时，上来之后视野一下子打开了。把路线记下来了，下回带同学再来。",
+    "media_paths": "",
+    "views": 230,
+    "avg_rating": 4.4,
+    "ratings": [
+      {
+        "user_id": 8,
+        "score": 4
+      },
+      {
+        "user_id": 12,
+        "score": 4
+      },
+      {
+        "user_id": 4,
+        "score": 4
+      },
+      {
+        "user_id": 11,
+        "score": 5
+      },
+      {
+        "user_id": 1,
+        "score": 5
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-26 08:40:00"
+  },
+  {
+    "id": 16,
+    "author_id": 5,
+    "destination_id": 101,
+    "title": "带爸妈游南京洞庭旅游区",
+    "tags": "观景,缆车",
+    "content": "坐大巴到南京洞庭旅游区已经是上午十点，检票口排了二十分钟。导览图上的环线比想象中长，走了三个多小时。这一趟值回票价，累但开心。",
+    "media_paths": "",
+    "views": 891,
+    "avg_rating": 4.0,
+    "ratings": [
+      {
+        "user_id": 11,
+        "score": 4
+      },
+      {
+        "user_id": 6,
+        "score": 4
+      },
+      {
+        "user_id": 8,
+        "score": 5
+      },
+      {
+        "user_id": 3,
+        "score": 4
+      },
+      {
+        "user_id": 2,
+        "score": 3
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-10 10:03:00"
+  },
+  {
+    "id": 17,
+    "author_id": 10,
+    "destination_id": 109,
+    "title": "厦门梅岭公园两日游",
+    "tags": "亲子,景区",
+    "content": "跟朋友约好周末爬厦门梅岭公园，六点就出门了。导览图上的环线比想象中长，走了三个多小时。把路线记下来了，下回带同学再来。",
+    "media_paths": "",
+    "views": 311,
+    "avg_rating": 3.7,
+    "ratings": [
+      {
+        "user_id": 7,
+        "score": 3
+      },
+      {
+        "user_id": 5,
+        "score": 3
+      },
+      {
+        "user_id": 11,
+        "score": 5
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-27 08:58:00"
+  },
+  {
+    "id": 18,
+    "author_id": 10,
+    "destination_id": 131,
+    "title": "苏州碧云森林公园两日游",
+    "tags": "徒步,景区",
+    "content": "苏州碧云森林公园比照片里更壮观，进门就被山景震住了。半山的茶歇点东西偏贵，建议自己带水。半山的茶歇点东西偏贵，建议自己带水。下午沿湖边的栈道慢慢走，逆光拍剪影特别好看。山顶的小庙香火很旺，顺手许了个愿。回程坐了段电瓶车，省下不少脚力。这一趟值回票价，累但开心。",
+    "media_paths": "",
+    "views": 15,
+    "avg_rating": 5.0,
+    "ratings": [
+      {
+        "user_id": 3,
+        "score": 5
+      },
+      {
+        "user_id": 9,
+        "score": 5
+      },
+      {
+        "user_id": 4,
+        "score": 5
+      },
+      {
+        "user_id": 7,
+        "score": 5
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-04 20:14:00"
+  },
+  {
+    "id": 19,
+    "author_id": 12,
+    "destination_id": 100,
+    "title": "周末打卡杭州明德医科大学",
+    "tags": "骑行,美食",
+    "content": "趁着没课来杭州明德医科大学转了一圈，把主要建筑都走了一遍。在艺术楼2门口拍了半天照，红砖墙配蓝天特别出片。东门到主楼的这条银杏路是全校最美的路，深秋一定要来。把路线记下来了，下回带同学再来。",
+    "media_paths": "",
+    "views": 457,
+    "avg_rating": 4.3,
+    "ratings": [
+      {
+        "user_id": 4,
+        "score": 4
+      },
+      {
+        "user_id": 6,
+        "score": 4
+      },
+      {
+        "user_id": 5,
+        "score": 5
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-11 21:20:00"
+  },
+  {
+    "id": 20,
+    "author_id": 1,
+    "destination_id": 76,
+    "title": "在杭州明德学院的一天",
+    "tags": "美食,骑行",
+    "content": "趁着没课来杭州明德学院转了一圈，把主要建筑都走了一遍。在教学楼2门口拍了半天照，红砖墙配蓝天特别出片。食堂新开的窗口阿姨手不抖，给菜很实在。整体很推荐，下次还来。",
+    "media_paths": "",
+    "views": 173,
+    "avg_rating": 3.8,
+    "ratings": [
+      {
+        "user_id": 9,
+        "score": 4
+      },
+      {
+        "user_id": 7,
+        "score": 4
+      },
+      {
+        "user_id": 12,
+        "score": 3
+      },
+      {
+        "user_id": 3,
+        "score": 4
+      },
+      {
+        "user_id": 11,
+        "score": 4
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-16 21:02:00"
+  },
+  {
+    "id": 21,
+    "author_id": 12,
+    "destination_id": 102,
+    "title": "成都青梧外国语大学逛吃记录",
+    "tags": "自习,骑行",
+    "content": "周末的成都青梧外国语大学比想象中安静，适合慢慢逛。在办公楼1里待了一下午，安静得能听见翻书声。如果人多建议早点出发，避开高峰。",
+    "media_paths": "",
+    "views": 386,
+    "avg_rating": 4.0,
+    "ratings": [
+      {
+        "user_id": 3,
+        "score": 4
+      },
+      {
+        "user_id": 2,
+        "score": 4
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-05 13:52:00"
+  },
+  {
+    "id": 22,
+    "author_id": 6,
+    "destination_id": 66,
+    "title": "哈尔滨紫竹大学半日骑行记",
+    "tags": "自习,校园",
+    "content": "周末的哈尔滨紫竹大学比想象中安静，适合慢慢逛。在礼堂1门口拍了半天照，红砖墙配蓝天特别出片。食堂新开的窗口阿姨手不抖，给菜很实在。东门到主楼的这条银杏路是全校最美的路，深秋一定要来。这一趟值回票价，累但开心。",
+    "media_paths": "",
+    "views": 579,
+    "avg_rating": 4.0,
+    "ratings": [
+      {
+        "user_id": 11,
+        "score": 3
+      },
+      {
+        "user_id": 12,
+        "score": 5
+      },
+      {
+        "user_id": 3,
+        "score": 4
+      },
+      {
+        "user_id": 5,
+        "score": 5
+      },
+      {
+        "user_id": 1,
+        "score": 3
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-28 08:50:00"
+  },
+  {
+    "id": 23,
+    "author_id": 2,
+    "destination_id": 134,
+    "title": "长沙云杉学院逛吃记录",
+    "tags": "银杏,自习",
+    "content": "周末的长沙云杉学院比想象中安静，适合慢慢逛。在图书馆2门口拍了半天照，红砖墙配蓝天特别出片。图书馆2周围的绿荫道很适合散步，走到头正好一圈。傍晚的操场全是跑步的人，跟着跑了两圈很解压。傍晚的操场全是跑步的人，跟着跑了两圈很解压。下午沿湖边的栈道慢慢走，逆光拍剪影特别好看。山顶的小庙香火很旺，顺手许了个愿。这一趟值回票价，累但开心。",
+    "media_paths": "",
+    "views": 496,
+    "avg_rating": 4.6,
+    "ratings": [
+      {
+        "user_id": 1,
+        "score": 4
+      },
+      {
+        "user_id": 12,
+        "score": 5
+      },
+      {
+        "user_id": 9,
+        "score": 4
+      },
+      {
+        "user_id": 7,
+        "score": 5
+      },
+      {
+        "user_id": 5,
+        "score": 5
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-02 18:28:00"
+  },
+  {
+    "id": 24,
+    "author_id": 5,
+    "destination_id": 154,
+    "title": "天津兰亭科技大学半日骑行记",
+    "tags": "自习,银杏",
+    "content": "周末的天津兰亭科技大学比想象中安静，适合慢慢逛。艺术楼1周围的绿荫道很适合散步，走到头正好一圈。食堂新开的窗口阿姨手不抖，给菜很实在。整体很推荐，下次还来。",
+    "media_paths": "",
+    "views": 501,
+    "avg_rating": 4.0,
+    "ratings": [
+      {
+        "user_id": 1,
+        "score": 3
+      },
+      {
+        "user_id": 9,
+        "score": 4
+      },
+      {
+        "user_id": 6,
+        "score": 5
+      },
+      {
+        "user_id": 7,
+        "score": 4
+      },
+      {
+        "user_id": 4,
+        "score": 4
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-26 14:58:00"
+  },
+  {
+    "id": 25,
+    "author_id": 6,
+    "destination_id": 6,
+    "title": "成都紫竹师范大学半日骑行记",
+    "tags": "银杏,骑行",
+    "content": "周末的成都紫竹师范大学比想象中安静，适合慢慢逛。宿舍楼1周围的绿荫道很适合散步，走到头正好一圈。东门到主楼的这条银杏路是全校最美的路，深秋一定要来。把路线记下来了，下回带同学再来。",
+    "media_paths": "",
+    "views": 203,
+    "avg_rating": 4.0,
+    "ratings": [
+      {
+        "user_id": 3,
+        "score": 4
+      },
+      {
+        "user_id": 9,
+        "score": 4
+      },
+      {
+        "user_id": 11,
+        "score": 4
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-23 18:26:00"
+  },
+  {
+    "id": 26,
+    "author_id": 4,
+    "destination_id": 196,
+    "title": "杭州白鹭师范大学逛吃记录",
+    "tags": "校园,自习",
+    "content": "早上八点从北门进校，人还不多，空气很清爽。在教学楼2里待了一下午，安静得能听见翻书声。在食堂门口的小吃车买了杯豆浆，配两个包子刚好。这一趟值回票价，累但开心。",
+    "media_paths": "",
+    "views": 655,
+    "avg_rating": 4.0,
+    "ratings": [
+      {
+        "user_id": 12,
+        "score": 5
+      },
+      {
+        "user_id": 10,
+        "score": 4
+      },
+      {
+        "user_id": 11,
+        "score": 4
+      },
+      {
+        "user_id": 5,
+        "score": 3
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-03 18:01:00"
+  },
+  {
+    "id": 27,
+    "author_id": 3,
+    "destination_id": 46,
+    "title": "南昌东华大学半日骑行记",
+    "tags": "骑行,校园",
+    "content": "周末的南昌东华大学比想象中安静，适合慢慢逛。绕着艺术楼2走了一圈，内部布局比想象中大。如果人多建议早点出发，避开高峰。",
+    "media_paths": "",
+    "views": 191,
+    "avg_rating": 4.2,
+    "ratings": [
+      {
+        "user_id": 10,
+        "score": 3
+      },
+      {
+        "user_id": 12,
+        "score": 5
+      },
+      {
+        "user_id": 6,
+        "score": 5
+      },
+      {
+        "user_id": 2,
+        "score": 4
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-20 11:58:00"
+  },
+  {
+    "id": 28,
+    "author_id": 3,
+    "destination_id": 119,
+    "title": "徒步贵阳洞庭风景区全记录",
+    "tags": "景区,徒步",
+    "content": "跟朋友约好周末爬贵阳洞庭风景区，六点就出门了。导览图上的环线比想象中长，走了三个多小时。导览图上的环线比想象中长，走了三个多小时。下午沿湖边的栈道慢慢走，逆光拍剪影特别好看。日落时整片山谷被镀上金色，大家都举着手机拍。回程坐了段电瓶车，省下不少脚力。如果人多建议早点出发，避开高峰。",
+    "media_paths": "",
+    "views": 326,
+    "avg_rating": 4.5,
+    "ratings": [
+      {
+        "user_id": 7,
+        "score": 4
+      },
+      {
+        "user_id": 1,
+        "score": 5
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-13 12:31:00"
+  },
+  {
+    "id": 29,
+    "author_id": 4,
+    "destination_id": 85,
+    "title": "带爸妈游厦门栖霞风景区",
+    "tags": "缆车,徒步",
+    "content": "坐大巴到厦门栖霞风景区已经是上午十点，检票口排了二十分钟。缆车排了半小时，上来之后视野一下子打开了。如果人多建议早点出发，避开高峰。",
+    "media_paths": "",
+    "views": 310,
+    "avg_rating": 4.3,
+    "ratings": [
+      {
+        "user_id": 11,
+        "score": 4
+      },
+      {
+        "user_id": 5,
+        "score": 4
+      },
+      {
+        "user_id": 12,
+        "score": 5
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-07 20:44:00"
+  },
+  {
+    "id": 30,
+    "author_id": 4,
+    "destination_id": 141,
+    "title": "带爸妈游福州天目景区",
+    "tags": "亲子,观景",
+    "content": "福州天目景区比照片里更壮观，进门就被山景震住了。导览图上的环线比想象中长，走了三个多小时。这一趟值回票价，累但开心。",
+    "media_paths": "",
+    "views": 648,
+    "avg_rating": 4.0,
+    "ratings": [
+      {
+        "user_id": 5,
+        "score": 4
+      },
+      {
+        "user_id": 1,
+        "score": 4
+      },
+      {
+        "user_id": 8,
+        "score": 4
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-20 10:38:00"
+  },
+  {
+    "id": 31,
+    "author_id": 2,
+    "destination_id": 61,
+    "title": "厦门洞庭公园两日游",
+    "tags": "亲子,徒步",
+    "content": "厦门洞庭公园比照片里更壮观，进门就被山景震住了。沿栈道走到观景台，台阶比较陡，记得穿运动鞋。如果人多建议早点出发，避开高峰。",
+    "media_paths": "",
+    "views": 746,
+    "avg_rating": 4.6,
+    "ratings": [
+      {
+        "user_id": 4,
+        "score": 5
+      },
+      {
+        "user_id": 11,
+        "score": 5
+      },
+      {
+        "user_id": 1,
+        "score": 5
+      },
+      {
+        "user_id": 5,
+        "score": 4
+      },
+      {
+        "user_id": 7,
+        "score": 4
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-27 17:03:00"
+  },
+  {
+    "id": 32,
+    "author_id": 7,
+    "destination_id": 97,
+    "title": "带爸妈游上海玉泉森林公园",
+    "tags": "亲子,观景",
+    "content": "坐大巴到上海玉泉森林公园已经是上午十点，检票口排了二十分钟。缆车排了半小时，上来之后视野一下子打开了。整体很推荐，下次还来。",
+    "media_paths": "",
+    "views": 753,
+    "avg_rating": 4.0,
+    "ratings": [
+      {
+        "user_id": 9,
+        "score": 3
+      },
+      {
+        "user_id": 4,
+        "score": 5
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-26 12:46:00"
+  },
+  {
+    "id": 33,
+    "author_id": 9,
+    "destination_id": 39,
+    "title": "郑州天目古镇两日游",
+    "tags": "徒步,缆车",
+    "content": "坐大巴到郑州天目古镇已经是上午十点，检票口排了二十分钟。沿栈道走到观景台，台阶比较陡，记得穿运动鞋。缆车排了半小时，上来之后视野一下子打开了。下午沿湖边的栈道慢慢走，逆光拍剪影特别好看。日落时整片山谷被镀上金色，大家都举着手机拍。山顶的风大，带了件外套完全正确。这一趟值回票价，累但开心。",
+    "media_paths": "",
+    "views": 828,
+    "avg_rating": 4.2,
+    "ratings": [
+      {
+        "user_id": 10,
+        "score": 4
+      },
+      {
+        "user_id": 12,
+        "score": 5
+      },
+      {
+        "user_id": 7,
+        "score": 4
+      },
+      {
+        "user_id": 8,
+        "score": 4
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-28 12:00:00"
+  },
+  {
+    "id": 34,
+    "author_id": 9,
+    "destination_id": 101,
+    "title": "带爸妈游南京洞庭旅游区",
+    "tags": "景区,徒步",
+    "content": "南京洞庭旅游区比照片里更壮观，进门就被山景震住了。导览图上的环线比想象中长，走了三个多小时。把路线记下来了，下回带同学再来。",
+    "media_paths": "",
+    "views": 155,
+    "avg_rating": 4.0,
+    "ratings": [
+      {
+        "user_id": 8,
+        "score": 4
+      },
+      {
+        "user_id": 2,
+        "score": 5
+      },
+      {
+        "user_id": 3,
+        "score": 3
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-26 17:09:00"
+  },
+  {
+    "id": 35,
+    "author_id": 1,
+    "destination_id": 109,
+    "title": "厦门梅岭公园两日游",
+    "tags": "缆车,亲子",
+    "content": "坐大巴到厦门梅岭公园已经是上午十点，检票口排了二十分钟。沿栈道走到观景台，台阶比较陡，记得穿运动鞋。这一趟值回票价，累但开心。",
+    "media_paths": "",
+    "views": 449,
+    "avg_rating": 4.0,
+    "ratings": [
+      {
+        "user_id": 4,
+        "score": 5
+      },
+      {
+        "user_id": 11,
+        "score": 4
+      },
+      {
+        "user_id": 12,
+        "score": 4
+      },
+      {
+        "user_id": 9,
+        "score": 3
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-27 21:32:00"
+  },
+  {
+    "id": 36,
+    "author_id": 7,
+    "destination_id": 131,
+    "title": "徒步苏州碧云森林公园全记录",
+    "tags": "缆车,观景",
+    "content": "苏州碧云森林公园比照片里更壮观，进门就被山景震住了。导览图上的环线比想象中长，走了三个多小时。如果人多建议早点出发，避开高峰。",
+    "media_paths": "",
+    "views": 617,
+    "avg_rating": 3.6,
+    "ratings": [
+      {
+        "user_id": 10,
+        "score": 3
+      },
+      {
+        "user_id": 3,
+        "score": 3
+      },
+      {
+        "user_id": 5,
+        "score": 4
+      },
+      {
+        "user_id": 6,
+        "score": 4
+      },
+      {
+        "user_id": 1,
+        "score": 4
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-09 11:26:00"
+  },
+  {
+    "id": 37,
+    "author_id": 7,
+    "destination_id": 100,
+    "title": "周末打卡杭州明德医科大学",
+    "tags": "骑行,自习",
+    "content": "趁着没课来杭州明德医科大学转了一圈，把主要建筑都走了一遍。在图书馆3门口拍了半天照，红砖墙配蓝天特别出片。中午在食堂二楼吃了麻辣香锅，排队的人不少但翻台很快。图书馆前那排银杏全黄了，风一吹满地金叶，随手一拍就是壁纸。如果人多建议早点出发，避开高峰。",
+    "media_paths": "",
+    "views": 811,
+    "avg_rating": 4.0,
+    "ratings": [
+      {
+        "user_id": 3,
+        "score": 4
+      },
+      {
+        "user_id": 2,
+        "score": 4
+      },
+      {
+        "user_id": 8,
+        "score": 4
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-13 20:50:00"
+  },
+  {
+    "id": 38,
+    "author_id": 2,
+    "destination_id": 76,
+    "title": "杭州明德学院半日骑行记",
+    "tags": "骑行,自习",
+    "content": "趁着没课来杭州明德学院转了一圈，把主要建筑都走了一遍。绕着体育馆3走了一圈，内部布局比想象中大。在体育馆3门口拍了半天照，红砖墙配蓝天特别出片。图书馆五楼靠窗的位置要早点去占，晚了就没了。傍晚的操场全是跑步的人，跟着跑了两圈很解压。回程坐了段电瓶车，省下不少脚力。清晨的云海从脚边翻过去，等日出的人都安静了下来。这一趟值回票价，累但开心。",
+    "media_paths": "",
+    "views": 894,
+    "avg_rating": 3.6,
+    "ratings": [
+      {
+        "user_id": 9,
+        "score": 4
+      },
+      {
+        "user_id": 11,
+        "score": 3
+      },
+      {
+        "user_id": 3,
+        "score": 3
+      },
+      {
+        "user_id": 12,
+        "score": 4
+      },
+      {
+        "user_id": 5,
+        "score": 4
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-17 15:20:00"
+  },
+  {
+    "id": 39,
+    "author_id": 6,
+    "destination_id": 102,
+    "title": "成都青梧外国语大学半日骑行记",
+    "tags": "美食,校园",
+    "content": "周末的成都青梧外国语大学比想象中安静，适合慢慢逛。绕着宿舍楼3走了一圈，内部布局比想象中大。食堂新开的窗口阿姨手不抖，给菜很实在。如果人多建议早点出发，避开高峰。",
+    "media_paths": "",
+    "views": 454,
+    "avg_rating": 3.5,
+    "ratings": [
+      {
+        "user_id": 10,
+        "score": 4
+      },
+      {
+        "user_id": 12,
+        "score": 3
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-28 17:59:00"
+  },
+  {
+    "id": 40,
+    "author_id": 6,
+    "destination_id": 66,
+    "title": "哈尔滨紫竹大学逛吃记录",
+    "tags": "校园,美食",
+    "content": "第一次来哈尔滨紫竹大学，路线是朋友推荐的，果然没踩坑。在图书馆2门口拍了半天照，红砖墙配蓝天特别出片。图书馆前那排银杏全黄了，风一吹满地金叶，随手一拍就是壁纸。这一趟值回票价，累但开心。",
+    "media_paths": "",
+    "views": 461,
+    "avg_rating": 4.2,
+    "ratings": [
+      {
+        "user_id": 4,
+        "score": 5
+      },
+      {
+        "user_id": 5,
+        "score": 4
+      },
+      {
+        "user_id": 11,
+        "score": 4
+      },
+      {
+        "user_id": 10,
+        "score": 4
+      },
+      {
+        "user_id": 9,
+        "score": 4
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-07 10:57:00"
+  },
+  {
+    "id": 41,
+    "author_id": 6,
+    "destination_id": 134,
+    "title": "周末打卡长沙云杉学院",
+    "tags": "银杏,美食",
+    "content": "早上八点从北门进校，人还不多，空气很清爽。在宿舍楼3里待了一下午，安静得能听见翻书声。食堂新开的窗口阿姨手不抖，给菜很实在。把路线记下来了，下回带同学再来。",
+    "media_paths": "",
+    "views": 850,
+    "avg_rating": 4.8,
+    "ratings": [
+      {
+        "user_id": 1,
+        "score": 4
+      },
+      {
+        "user_id": 2,
+        "score": 5
+      },
+      {
+        "user_id": 3,
+        "score": 5
+      },
+      {
+        "user_id": 12,
+        "score": 5
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-15 15:35:00"
+  },
+  {
+    "id": 42,
+    "author_id": 9,
+    "destination_id": 154,
+    "title": "天津兰亭科技大学半日骑行记",
+    "tags": "自习,校园",
+    "content": "周末的天津兰亭科技大学比想象中安静，适合慢慢逛。在宿舍楼2门口拍了半天照，红砖墙配蓝天特别出片。把路线记下来了，下回带同学再来。",
+    "media_paths": "",
+    "views": 691,
+    "avg_rating": 4.2,
+    "ratings": [
+      {
+        "user_id": 2,
+        "score": 4
+      },
+      {
+        "user_id": 5,
+        "score": 5
+      },
+      {
+        "user_id": 12,
+        "score": 4
+      },
+      {
+        "user_id": 4,
+        "score": 4
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-26 09:53:00"
+  },
+  {
+    "id": 43,
+    "author_id": 5,
+    "destination_id": 6,
+    "title": "成都紫竹师范大学逛吃记录",
+    "tags": "自习,骑行",
+    "content": "第一次来成都紫竹师范大学，路线是朋友推荐的，果然没踩坑。礼堂1周围的绿荫道很适合散步，走到头正好一圈。中午在食堂二楼吃了麻辣香锅，排队的人不少但翻台很快。图书馆前那排银杏全黄了，风一吹满地金叶，随手一拍就是壁纸。在礼堂1门口拍了半天照，红砖墙配蓝天特别出片。下午在教学楼的自习室刷了三章题，效率意外地高。下午在教学楼的自习室刷了三章题，效率意外地高。下午沿湖边的栈道慢慢走，逆光拍剪影特别好看。日落时整片山谷被镀上金色，大家都举着手机拍。如果人多建议早点出发，避开高峰。",
+    "media_paths": "",
+    "views": 175,
+    "avg_rating": 4.0,
+    "ratings": [
+      {
+        "user_id": 8,
+        "score": 3
+      },
+      {
+        "user_id": 11,
+        "score": 5
+      },
+      {
+        "user_id": 10,
+        "score": 4
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-15 12:48:00"
+  },
+  {
+    "id": 44,
+    "author_id": 10,
+    "destination_id": 196,
+    "title": "周末打卡杭州白鹭师范大学",
+    "tags": "校园,银杏",
+    "content": "第一次来杭州白鹭师范大学，路线是朋友推荐的，果然没踩坑。绕着办公楼2走了一圈，内部布局比想象中大。这一趟值回票价，累但开心。",
+    "media_paths": "",
+    "views": 439,
+    "avg_rating": 4.2,
+    "ratings": [
+      {
+        "user_id": 5,
+        "score": 5
+      },
+      {
+        "user_id": 2,
+        "score": 4
+      },
+      {
+        "user_id": 9,
+        "score": 5
+      },
+      {
+        "user_id": 8,
+        "score": 3
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-15 10:51:00"
+  },
+  {
+    "id": 45,
+    "author_id": 11,
+    "destination_id": 46,
+    "title": "在南昌东华大学的一天",
+    "tags": "校园,骑行",
+    "content": "早上八点从东门进校，人还不多，空气很清爽。在办公楼1里待了一下午，安静得能听见翻书声。在食堂门口的小吃车买了杯豆浆，配两个包子刚好。把路线记下来了，下回带同学再来。",
+    "media_paths": "",
+    "views": 95,
+    "avg_rating": 4.6,
+    "ratings": [
+      {
+        "user_id": 12,
+        "score": 4
+      },
+      {
+        "user_id": 2,
+        "score": 5
+      },
+      {
+        "user_id": 4,
+        "score": 5
+      },
+      {
+        "user_id": 9,
+        "score": 5
+      },
+      {
+        "user_id": 3,
+        "score": 4
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-05 14:32:00"
+  },
+  {
+    "id": 46,
+    "author_id": 5,
+    "destination_id": 119,
+    "title": "徒步贵阳洞庭风景区全记录",
+    "tags": "亲子,景区",
+    "content": "坐大巴到贵阳洞庭风景区已经是上午十点，检票口排了二十分钟。缆车排了半小时，上来之后视野一下子打开了。把路线记下来了，下回带同学再来。",
+    "media_paths": "",
+    "views": 392,
+    "avg_rating": 3.5,
+    "ratings": [
+      {
+        "user_id": 6,
+        "score": 3
+      },
+      {
+        "user_id": 9,
+        "score": 3
+      },
+      {
+        "user_id": 8,
+        "score": 4
+      },
+      {
+        "user_id": 10,
+        "score": 4
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-01 18:31:00"
+  },
+  {
+    "id": 47,
+    "author_id": 10,
+    "destination_id": 85,
+    "title": "厦门栖霞风景区两日游",
+    "tags": "观景,徒步",
+    "content": "坐大巴到厦门栖霞风景区已经是上午十点，检票口排了二十分钟。半山的茶歇点东西偏贵，建议自己带水。整体很推荐，下次还来。",
+    "media_paths": "",
+    "views": 709,
+    "avg_rating": 4.0,
+    "ratings": [
+      {
+        "user_id": 2,
+        "score": 4
+      },
+      {
+        "user_id": 5,
+        "score": 5
+      },
+      {
+        "user_id": 9,
+        "score": 3
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-12 09:39:00"
+  },
+  {
+    "id": 48,
+    "author_id": 5,
+    "destination_id": 141,
+    "title": "福州天目景区日出攻略",
+    "tags": "观景,徒步",
+    "content": "福州天目景区比照片里更壮观，进门就被山景震住了。缆车排了半小时，上来之后视野一下子打开了。沿栈道走到观景台，台阶比较陡，记得穿运动鞋。回程坐了段电瓶车，省下不少脚力。清晨的云海从脚边翻过去，等日出的人都安静了下来。回程坐了段电瓶车，省下不少脚力。这一趟值回票价，累但开心。",
+    "media_paths": "",
+    "views": 509,
+    "avg_rating": 4.0,
+    "ratings": [
+      {
+        "user_id": 8,
+        "score": 4
+      },
+      {
+        "user_id": 2,
+        "score": 5
+      },
+      {
+        "user_id": 12,
+        "score": 3
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-26 19:12:00"
+  },
+  {
+    "id": 49,
+    "author_id": 8,
+    "destination_id": 61,
+    "title": "厦门洞庭公园日出攻略",
+    "tags": "亲子,观景",
+    "content": "跟朋友约好周末爬厦门洞庭公园，六点就出门了。缆车排了半小时，上来之后视野一下子打开了。把路线记下来了，下回带同学再来。",
+    "media_paths": "",
+    "views": 331,
+    "avg_rating": 4.0,
+    "ratings": [
+      {
+        "user_id": 4,
+        "score": 4
+      },
+      {
+        "user_id": 1,
+        "score": 4
+      },
+      {
+        "user_id": 5,
+        "score": 4
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-04 19:38:00"
+  },
+  {
+    "id": 50,
+    "author_id": 4,
+    "destination_id": 97,
+    "title": "上海玉泉森林公园日出攻略",
+    "tags": "亲子,缆车",
+    "content": "上海玉泉森林公园比照片里更壮观，进门就被山景震住了。导览图上的环线比想象中长，走了三个多小时。这一趟值回票价，累但开心。",
+    "media_paths": "",
+    "views": 447,
+    "avg_rating": 4.7,
+    "ratings": [
+      {
+        "user_id": 10,
+        "score": 5
+      },
+      {
+        "user_id": 6,
+        "score": 5
+      },
+      {
+        "user_id": 3,
+        "score": 4
+      }
+    ],
+    "compressed_path": "",
+    "created_at": "2026-12-12 15:07:00"
+  }
+]
