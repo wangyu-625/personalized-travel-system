@@ -6,6 +6,11 @@
 
 #include <stddef.h>
 
+/* C++ 调用方需要 C 链接（dbmanager 是纯 C 库） */
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /* 数据库句柄（不透明指针，内部持有 sqlite3*） */
 typedef struct DbManager DbManager;
 
@@ -88,5 +93,25 @@ int dbmanager_find_by_title(DbManager *db, const char *title, int *out_diary_id)
 /* 按目的地列出日记 id（升序），调用方 free *out_ids；*out_count 置 0 表示无记录。 */
 int dbmanager_list_by_destination(DbManager *db, int destination_id,
                                  int **out_ids, int *out_count);
+
+/* ---------------- 景区（供主框架下拉与状态栏） ---------------- */
+
+/* 列出全部景区（按 id 升序）。*out_ids 与 *out_names 均为 malloc 数组（长度
+ * *out_count）；调用方需逐项 free(out_names[i]) 后再 free 两个数组。
+ * 无记录时 *out_count 置 0。 */
+int dbmanager_list_sites(DbManager *db, int **out_ids, char ***out_names, int *out_count);
+
+/* 取某景区的图规模（顶点数 / 有向边数），供状态栏显示「n 顶点 / m 边」。
+ * 景区不存在返回 DB_ERR_NOT_FOUND。 */
+int dbmanager_site_graph_size(DbManager *db, int site_id,
+                             int *out_n_vertices, int *out_n_edges);
+
+/* 列出全部用户名（按 id 升序），供主框架用户下拉。*out_names 为 malloc 数组
+ * （长度 *out_count），调用方逐项 free(out_names[i]) 后再 free 数组。 */
+int dbmanager_list_users(DbManager *db, char ***out_names, int *out_count);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* DBMANAGER_H */

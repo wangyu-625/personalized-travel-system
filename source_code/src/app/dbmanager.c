@@ -775,3 +775,160 @@ int dbmanager_list_by_destination(DbManager *db, int destination_id,
     *out_count = n;
     return DB_OK;
 }
+
+int dbmanager_list_sites(DbManager *db, int **out_ids, char ***out_names, int *out_count)
+{
+    sqlite3_stmt *st = NULL;
+    int cap = 16, n = 0;
+    int *ids = NULL;
+    char **names = NULL;
+
+    if (!db || !out_ids || !out_names || !out_count) {
+        if (db) set_err(db, "invalid arg");
+        return DB_ERR_INVALID_ARG;
+    }
+    *out_ids = NULL; *out_names = NULL; *out_count = 0;
+
+    ids = (int *)malloc(sizeof(int) * (size_t)cap);
+    names = (char **)calloc((size_t)cap, sizeof(char *));
+    if (!ids || !names) {
+        free(ids); free(names);
+        set_err(db, "oom");
+        return DB_ERR_NOMEM;
+    }
+
+    if (sqlite3_prepare_v2(db->db,
+            "SELECT id, name FROM sites ORDER BY id",
+            -1, &st, NULL) != SQLITE_OK) {
+        set_err(db, "prepare: %s", sqlite3_errmsg(db->db));
+        free(ids); free(names);
+        return DB_ERR_SQL;
+    }
+    while (sqlite3_step(st) == SQLITE_ROW) {
+        if (n == cap) {
+            int *ti = (int *)realloc(ids, sizeof(int) * (size_t)cap * 2);
+            char **tn = (char **)realloc(names, sizeof(char *) * (size_t)cap * 2);
+            if (!ti || !tn) {
+                if (ti) ids = ti;
+                if (tn) names = tn;
+                /* 释放已分配部分后报错 */
+                for (int k = 0; k < n; k++) free(names[k]);
+                free(ids); free(names);
+                sqlite3_finalize(st);
+                set_err(db, "oom");
+                return DB_ERR_NOMEM;
+            }
+            ids = ti; names = tn; cap *= 2;
+        }
+        ids[n] = sqlite3_column_int(st, 0);
+        const unsigned char *nm = sqlite3_column_text(st, 1);
+        names[n] = strdup(nm ? (const char *)nm : "");
+        if (!names[n]) {
+            for (int k = 0; k <= n; k++) free(names[k]);
+            free(ids); free(names);
+            sqlite3_finalize(st);
+            set_err(db, "oom");
+            return DB_ERR_NOMEM;
+        }
+        n++;
+    }
+    sqlite3_finalize(st);
+    *out_ids = ids;
+    *out_names = names;
+    *out_count = n;
+    return DB_OK;
+}
+
+int dbmanager_site_graph_size(DbManager *db, int site_id,
+                             int *out_n_vertices, int *out_n_edges)
+{
+    sqlite3_stmt *st = NULL;
+    int rc;
+
+    if (!db || !out_n_vertices || !out_n_edges) {
+        if (db) set_err(db, "invalid arg");
+        return DB_ERR_INVALID_ARG;
+    }
+    *out_n_vertices = 0; *out_n_edges = 0;
+
+    /* 先确认景区存在 */
+    if (sqlite3_prepare_v2(db->db, "SELECT 1 FROM sites WHERE id = ?",
+            -1, &st, NULL) != SQLITE_OK) {
+        set_err(db, "prepare: %s", sqlite3_errmsg(db->db));
+        return DB_ERR_SQL;
+    }
+    sqlite3_bind_int(st, 1, site_id);
+    rc = sqlite3_step(st);
+    sqlite3_finalize(st);
+    if (rc != SQLITE_ROW) {
+        set_err(db, "no such site");
+        return DB_ERR_NOT_FOUND;
+    }
+
+    if (sqlite3_prepare_v2(db->db,
+            "SELECT (SELECT COUNT(*) FROM vertices WHERE site_id = ?),"
+            "       (SELECT COUNT(*) FROM edges    WHERE site_id = ?)",
+            -1, &st, NULL) != SQLITE_OK) {
+        set_err(db, "prepare: %s", sqlite3_errmsg(db->db));
+        return DB_ERR_SQL;
+    }
+    sqlite3_bind_int(st, 1, site_id);
+    sqlite3_bind_int(st, 2, site_id);
+    if (sqlite3_step(st) == SQLITE_ROW) {
+        *out_n_vertices = sqlite3_column_int(st, 0);
+        *out_n_edges = sqlite3_column_int(st, 1);
+    }
+    sqlite3_finalize(st);
+    return DB_OK;
+}
+
+int dbmanager_list_users(DbManager *db, char ***out_names, int *out_count)
+{
+    sqlite3_stmt *st = NULL;
+    int cap = 16, n = 0;
+    char **names = NULL;
+
+    if (!db || !out_names || !out_count) {
+        if (db) set_err(db, "invalid arg");
+        return DB_ERR_INVALID_ARG;
+    }
+    *out_names = NULL; *out_count = 0;
+
+    names = (char **)calloc((size_t)cap, sizeof(char *));
+    if (!names) { set_err(db, "oom"); return DB_ERR_NOMEM; }
+
+    if (sqlite3_prepare_v2(db->db,
+            "SELECT username FROM users ORDER BY id",
+            -1, &st, NULL) != SQLITE_OK) {
+        set_err(db, "prepare: %s", sqlite3_errmsg(db->db));
+        free(names);
+        return DB_ERR_SQL;
+    }
+    while (sqlite3_step(st) == SQLITE_ROW) {
+        if (n == cap) {
+            char **tn = (char **)realloc(names, sizeof(char *) * (size_t)cap * 2);
+            if (!tn) {
+                for (int k = 0; k < n; k++) free(names[k]);
+                free(names);
+                sqlite3_finalize(st);
+                set_err(db, "oom");
+                return DB_ERR_NOMEM;
+            }
+            names = tn; cap *= 2;
+        }
+        const unsigned char *nm = sqlite3_column_text(st, 0);
+        names[n] = strdup(nm ? (const char *)nm : "");
+        if (!names[n]) {
+            for (int k = 0; k <= n; k++) free(names[k]);
+            free(names);
+            sqlite3_finalize(st);
+            set_err(db, "oom");
+            return DB_ERR_NOMEM;
+        }
+        n++;
+    }
+    sqlite3_finalize(st);
+    *out_names = names;
+    *out_count = n;
+    return DB_OK;
+}
