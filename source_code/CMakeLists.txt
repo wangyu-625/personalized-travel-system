@@ -50,15 +50,34 @@ target_compile_options(dbmanager PRIVATE
     $<$<C_COMPILER_ID:GNU,Clang>:-Wall -Wextra>
     $<$<C_COMPILER_ID:MSVC>:/W3>
 )
+# dbmanager 调用 algo_core 的 huff_encode/huff_decode（日记压缩落盘），
+# 显式声明依赖，保证静态库链接顺序正确。
+target_link_libraries(dbmanager PUBLIC algo_core)
 
 # ---------------------------------------------------------------------------
-# 可执行空壳：Qt6 就绪时构建 GUI，否则构建控制台空壳，保证 W1 即可 cmake --build
+# 可执行：Qt6 就绪时构建 GUI（U1 主框架 + S6 services），否则控制台空壳，
+# 保证 W1 起「无 Qt 也能 cmake --build」的性质不被破坏。
 # ---------------------------------------------------------------------------
 find_package(Qt6 QUIET COMPONENTS Widgets Sql Network)
 
-add_executable(travel_app src/app/main.cpp)
+set(APP_SRCS src/app/main.cpp)
+if(Qt6_FOUND)
+    list(APPEND APP_SRCS
+        src/app/services/convert.cpp
+        src/app/services/services.cpp
+        src/app/ui/mainwindow.cpp
+        src/app/ui/mainwindow.h   # 含 Q_OBJECT，交给 AUTOMOC
+    )
+endif()
+
+add_executable(travel_app ${APP_SRCS})
 set_target_properties(travel_app PROPERTIES OUTPUT_NAME "run")
 target_link_libraries(travel_app PRIVATE algo_core dbmanager)
+target_include_directories(travel_app PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/app"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/app/services"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/app/ui"
+)
 
 if(Qt6_FOUND)
     target_compile_definitions(travel_app PRIVATE HAVE_QT6)
